@@ -1,35 +1,54 @@
-name: HSSM Corpus Collect and Clean v0.2
+name: HSSM Corpus Collect, Filter and Audit v0.3
 
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "Choose a safe corpus operation"
+        description: "One quarantine-safe operation; nothing is promoted to data/raw"
         required: true
         type: choice
         options:
           - validate-seed
+          - quality-audit
           - common-corpus-pilot
+          - chinese-webtext2-pilot
+          - japanese-wikipedia-pilot
           - common-pile-pilot
           - oasst1-dialogue-pilot
+          - chinese-c4-pilot
+          - chinese-wikipedia-pilot
+          - chinese-wikisource-pilot
+          - japanese-wikisource-pilot
+          - aozora-clean-pilot
+          - fineweb2-japanese-pilot
+          - fineweb2-chinese-pilot
+          - llm-jp-kaken-pilot
+          - chinese-wikibooks-pilot
+          - react-zh-docs-pilot
+          - react-ja-docs-pilot
         default: validate-seed
       max_documents:
-        description: "Maximum accepted documents/messages"
+        description: "Maximum accepted documents for pilot modes"
         required: true
         type: number
-        default: 500
+        default: 100
       max_scan_rows:
-        description: "Maximum rows scanned from the remote stream"
+        description: "Maximum upstream rows or documents scanned"
         required: true
         type: number
-        default: 100000
+        default: 20000
+      max_download_mb:
+        description: "Hard network byte budget per pilot collector (MiB)"
+        required: true
+        type: number
+        default: 128
       languages:
-        description: "Comma-separated language codes"
+        description: "Comma-separated language codes for Common Corpus"
         required: true
         type: string
         default: "en,zh,ja"
       allow_licenses:
-        description: "Exact Common Corpus per-document license allow-list"
+        description: "Exact document-level license labels accepted by Common Corpus"
         required: true
         type: string
         default: "CC0-1.0,CC BY 4.0"
@@ -42,94 +61,204 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: hssm-corpus-v03-${{ inputs.mode }}
+  cancel-in-progress: false
+
 jobs:
-  corpus-audit:
+  corpus-collect-filter-audit:
+    name: Validate, bounded pilot, PII-redacted audit and reports-only artifact
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
+    env:
+      PKG_DIR: "corpus_work/HSSM_Corpus_Seed_v0.3"
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python 3.11
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Extract corpus seed package
+      - name: Extract Corpus Seed v0.3 into isolated work directory
         shell: bash
         run: |
           set -euo pipefail
-          test -f HSSM_Corpus_Seed_v0.2.zip
-          unzip -q -o HSSM_Corpus_Seed_v0.2.zip -d .
-          test -f HSSM_Corpus_Seed_v0.2/scripts/validate_seed_corpus.py
+          test -f HSSM_Corpus_Seed_v0.3.zip || { echo "Upload HSSM_Corpus_Seed_v0.3.zip together with this workflow" >&2; exit 1; }
+          mkdir -p corpus_work
+          unzip -q HSSM_Corpus_Seed_v0.3.zip -d corpus_work
+          test -f "$PKG_DIR/scripts/audit_corpus.py"
+          test -f "$PKG_DIR/scripts/filter_chinese_webtext2.py"
+          test -f "$PKG_DIR/data/quarantine/author_claimed_authorized/author_novel_chapters.jsonl"
 
-      - name: Validate seed and run local filter tests
+      - name: Install bounded streaming and audit dependencies
         shell: bash
         run: |
           set -euo pipefail
-          python HSSM_Corpus_Seed_v0.2/scripts/validate_seed_corpus.py
           python -m pip install --upgrade pip
-          python -m pip install pytest
-          pytest -q HSSM_Corpus_Seed_v0.2/tests
+          python -m pip install \
+            'requests>=2.31,<3' 'pyarrow>=15,<20' 'fsspec>=2024.2' 'zstandard>=0.22,<1' \
+            'jsonschema>=4.21,<5' 'pytest>=8,<10'
 
-      - name: Install streaming dependencies
-        if: ${{ inputs.mode != 'validate-seed' }}
+      - name: Install legacy datasets client only for legacy pilots
+        if: ${{ inputs.mode == 'common-pile-pilot' || inputs.mode == 'oasst1-dialogue-pilot' }}
         shell: bash
-        run: |
-          python -m pip install 'datasets>=3,<5'
+        run: python -m pip install 'datasets>=3,<5'
 
-      - name: Collect Common Corpus pilot
-        if: ${{ inputs.mode == 'common-corpus-pilot' }}
+      - name: Validate seed and run unit tests
         shell: bash
-        env:
-          MAX_DOCUMENTS: ${{ inputs.max_documents }}
-          MAX_SCAN_ROWS: ${{ inputs.max_scan_rows }}
-          LANGUAGES: ${{ inputs.languages }}
-          ALLOW_LICENSES: ${{ inputs.allow_licenses }}
         run: |
           set -euo pipefail
-          python HSSM_Corpus_Seed_v0.2/scripts/filter_common_corpus.py \
-            --max-documents "$MAX_DOCUMENTS" \
-            --max-scan-rows "$MAX_SCAN_ROWS" \
-            --languages "$LANGUAGES" \
-            --allow-licenses "$ALLOW_LICENSES"
+          cd "$PKG_DIR"
+          python scripts/validate_seed_corpus.py
+          python -m pytest -q tests
 
-      - name: Collect Common Pile pilot
-        if: ${{ inputs.mode == 'common-pile-pilot' }}
+      - name: Run selected mode (quarantine only)
         shell: bash
-        env:
-          MAX_DOCUMENTS: ${{ inputs.max_documents }}
-          MAX_SCAN_ROWS: ${{ inputs.max_scan_rows }}
-          ALLOW_LICENSES: ${{ inputs.common_pile_licenses }}
+        working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
         run: |
           set -euo pipefail
-          python HSSM_Corpus_Seed_v0.2/scripts/filter_common_pile.py \
-            --max-documents "$MAX_DOCUMENTS" \
-            --max-scan-rows "$MAX_SCAN_ROWS" \
-            --allow-licenses "$ALLOW_LICENSES"
+          MODE="${{ inputs.mode }}"
+          QROOT="data/quarantine"
+          MROOT="reports/collector_manifests"
+          mkdir -p "$MROOT"
+          MAXD="${{ inputs.max_documents }}"
+          MAXR="${{ inputs.max_scan_rows }}"
+          MAXB="${{ inputs.max_download_mb }}"
 
-      - name: Collect OASST1 dialogue reserve pilot
-        if: ${{ inputs.mode == 'oasst1-dialogue-pilot' }}
+          case "$MODE" in
+            validate-seed|quality-audit)
+              echo "No remote collection requested in $MODE"
+              ;;
+            common-corpus-pilot)
+              python scripts/filter_common_corpus.py \
+                --output "$QROOT/common_corpus_pilot/common_corpus_pilot.jsonl" \
+                --manifest "$MROOT/common_corpus.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB" \
+                --languages "${{ inputs.languages }}" --allow-licenses "${{ inputs.allow_licenses }}"
+              ;;
+            chinese-webtext2-pilot)
+              python scripts/filter_chinese_webtext2.py \
+                --output "$QROOT/chinese_webtext2/candidates.jsonl" --manifest "$MROOT/chinese_webtext2.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB"
+              ;;
+            chinese-c4-pilot)
+              python scripts/filter_chinese_c4.py \
+                --output "$QROOT/chinese_c4/candidates.jsonl" --manifest "$MROOT/chinese_c4.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB"
+              ;;
+            chinese-wikipedia-pilot)
+              python scripts/filter_chinese_wikipedia.py \
+                --output "$QROOT/wikipedia_zh/candidates.jsonl" --manifest "$MROOT/wikipedia_zh.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB" --min-characters 500
+              ;;
+            japanese-wikipedia-pilot)
+              python scripts/filter_japanese_wikipedia.py \
+                --output "$QROOT/wikipedia_ja/candidates.jsonl" --manifest "$MROOT/wikipedia_ja.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB" --min-characters 500
+              ;;
+            chinese-wikisource-pilot)
+              python scripts/filter_chinese_wikisource.py \
+                --output "$QROOT/wikisource_zh/candidates.jsonl" --manifest "$MROOT/wikisource_zh.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB" --min-characters 500
+              ;;
+            japanese-wikisource-pilot)
+              python scripts/filter_japanese_wikisource.py \
+                --output "$QROOT/wikisource_ja/candidates.jsonl" --manifest "$MROOT/wikisource_ja.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB" --min-characters 500
+              ;;
+            aozora-clean-pilot)
+              python scripts/filter_aozora_clean.py \
+                --output "$QROOT/aozora_clean/candidates.jsonl" --manifest "$MROOT/aozora_clean.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB" --min-characters 800
+              ;;
+            fineweb2-japanese-pilot)
+              python scripts/filter_fineweb2.py --source fineweb2-ja \
+                --output "$QROOT/fineweb2_ja/candidates.jsonl" --manifest "$MROOT/fineweb2_ja.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB"
+              ;;
+            fineweb2-chinese-pilot)
+              python scripts/filter_fineweb2.py --source fineweb2-zh \
+                --output "$QROOT/fineweb2_zh/candidates.jsonl" --manifest "$MROOT/fineweb2_zh.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB"
+              ;;
+            llm-jp-kaken-pilot)
+              python scripts/filter_llm_jp_kaken.py \
+                --output "$QROOT/llm_jp_kaken/candidates.jsonl" --manifest "$MROOT/llm_jp_kaken.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB"
+              ;;
+            chinese-wikibooks-pilot)
+              python scripts/filter_chinese_wikibooks.py \
+                --output "$QROOT/chinese_wikibooks/candidates.jsonl" --manifest "$MROOT/chinese_wikibooks.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB"
+              ;;
+            react-zh-docs-pilot)
+              python scripts/filter_github_docs.py \
+                --output "$QROOT/react_zh_docs/candidates.jsonl" --manifest "$MROOT/react_zh_docs.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB"
+              ;;
+            react-ja-docs-pilot)
+              python scripts/filter_github_docs.py --source react-ja-docs \
+                --output "$QROOT/react_ja_docs/candidates.jsonl" --manifest "$MROOT/react_ja_docs.json" \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB"
+              ;;
+            common-pile-pilot)
+              python scripts/filter_common_pile.py \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --allow-licenses "${{ inputs.common_pile_licenses }}"
+              ;;
+            oasst1-dialogue-pilot)
+              python scripts/filter_oasst1_dialogue.py \
+                --max-documents "$MAXD" --max-scan-rows "$MAXR" --languages "${{ inputs.languages }}"
+              ;;
+            *)
+              echo "Unsupported mode: $MODE" >&2; exit 2
+              ;;
+          esac
+
+      - name: Run 10-dimension audit on quarantine and export redacted copies only
+        if: always()
+        working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
         shell: bash
-        env:
-          MAX_DOCUMENTS: ${{ inputs.max_documents }}
-          MAX_SCAN_ROWS: ${{ inputs.max_scan_rows }}
-          LANGUAGES: ${{ inputs.languages }}
         run: |
           set -euo pipefail
-          python HSSM_Corpus_Seed_v0.2/scripts/filter_oasst1_dialogue.py \
-            --max-documents "$MAX_DOCUMENTS" \
-            --max-scan-rows "$MAX_SCAN_ROWS" \
-            --languages "$LANGUAGES"
+          mkdir -p reports/redacted_quarantine
+          python scripts/audit_corpus.py \
+            --input data/quarantine \
+            --output-dir reports/redacted_quarantine \
+            --report-dir reports \
+            --policy-a-source "reactjs/zh-hans.react.dev:src/content" \
+            --policy-a-source "reactjs/ja.react.dev:src/content"
 
-      - name: Upload quarantined candidates and reports
+      - name: Validate JSONL schema and confirm data/raw was never populated by collectors
+        if: always()
+        working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reports
+          python scripts/validate_corpus.py --input data/quarantine --output reports/schema_validation.json
+          python - <<'PY'
+          from pathlib import Path
+          raw = Path("data/raw")
+          files = list(raw.glob("*.jsonl")) if raw.exists() else []
+          if files:
+              raise SystemExit(f"Collectors must never write data/raw JSONL: {files}")
+          print("Safety assertion passed: no collector-written data/raw JSONL.")
+          PY
+
+      - name: Build reports-only SHA256 manifest
+        if: always()
+        working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
+        run: python scripts/write_checksums.py --root reports --output reports/REPORTS_SHA256SUMS.txt
+
+      - name: Upload redacted audit outputs and reports (NEVER raw quarantine)
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: HSSM-Corpus-Candidates-v0.2-${{ github.run_number }}
+          name: HSSM-Corpus-Redacted-Audit-v0.3-${{ github.run_number }}
           path: |
-            HSSM_Corpus_Seed_v0.2/data/quarantine/**/*.jsonl
-            HSSM_Corpus_Seed_v0.2/reports/*.json
-            HSSM_Corpus_Seed_v0.2/reports/*.md
-          if-no-files-found: warn
+            corpus_work/HSSM_Corpus_Seed_v0.3/reports/
+          if-no-files-found: error
           retention-days: 30
