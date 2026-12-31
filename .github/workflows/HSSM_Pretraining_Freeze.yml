@@ -98,6 +98,27 @@ jobs:
               if not (workspace / "hssm2" / "__init__.py").is_file():
                   raise SystemExit("Freeze archive extraction did not produce the hssm2 package")
               print(f"Expanded {copied} source files; preserved uploaded data/raw/*.jsonl files")
+
+          # Apply the small repository-relative test patch after expanding the base archive.
+          patch_archive = Path("HSSM_2_1_6_Pretraining_Freeze_RC1_PATCH.zip")
+          allowed = {
+              "tests/test_dev23_benchmarks.py",
+              "tests/test_dev29_memory_capacity_control.py",
+          }
+          if not patch_archive.is_file():
+              raise SystemExit(
+                  "Missing HSSM_2_1_6_Pretraining_Freeze_RC1_PATCH.zip in repository root"
+              )
+          with zipfile.ZipFile(patch_archive) as patch:
+              members = [item for item in patch.infolist() if not item.is_dir()]
+              names = [item.filename for item in members]
+              if set(names) != allowed or len(names) != len(allowed):
+                  raise SystemExit(f"Patch archive must contain exactly: {sorted(allowed)}; found: {names}")
+              for item in members:
+                  target = workspace / item.filename
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(patch.read(item))
+          print("Applied RC1 test patch: 2 files")
           PY
 
 
