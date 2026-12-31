@@ -83,6 +83,7 @@ jobs:
           python-version: "3.11"
 
       - name: Extract Corpus Seed v0.3 into isolated work directory
+        id: extract
         shell: bash
         run: |
           set -euo pipefail
@@ -92,8 +93,10 @@ jobs:
           test -f "$PKG_DIR/scripts/audit_corpus.py"
           test -f "$PKG_DIR/scripts/filter_chinese_webtext2.py"
           test -f "$PKG_DIR/data/quarantine/author_claimed_authorized/author_novel_chapters.jsonl"
+          echo "package_ready=true" >> "$GITHUB_OUTPUT"
 
       - name: Install bounded streaming and audit dependencies
+        if: steps.extract.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
@@ -103,19 +106,25 @@ jobs:
             'jsonschema>=4.21,<5' 'pytest>=8,<10'
 
       - name: Install legacy datasets client only for legacy pilots
-        if: ${{ inputs.mode == 'common-pile-pilot' || inputs.mode == 'oasst1-dialogue-pilot' }}
+        if: ${{ steps.extract.outcome == 'success' && (inputs.mode == 'common-pile-pilot' || inputs.mode == 'oasst1-dialogue-pilot') }}
         shell: bash
         run: python -m pip install 'datasets>=3,<5'
 
       - name: Validate seed and run unit tests
+        id: validate
+        if: steps.extract.outcome == 'success'
         shell: bash
         run: |
           set -euo pipefail
           cd "$PKG_DIR"
           python scripts/validate_seed_corpus.py
+          # tests import corpus_core as a top-level module, while the file is in scripts/.
+          export PYTHONPATH="$PWD/scripts${PYTHONPATH:+:$PYTHONPATH}"
           python -m pytest -q tests
 
       - name: Run selected mode (quarantine only)
+        if: steps.extract.outcome == 'success' && steps.validate.outcome == 'success'
+        id: collect
         shell: bash
         working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
         run: |
@@ -166,7 +175,7 @@ jobs:
               ;;
             japanese-wikisource-pilot)
               python scripts/filter_japanese_wikisource.py \
-                --output "$QROOT/wikisource_ja/candidates.jsonl" --manifest "$MROOT/wikisource_ja.json" \
+                --output "$QROOT/wikisource_ja/candidates.jsonl" --manifest "$MROOT/japanese_wikisource.json" \
                 --max-documents "$MAXD" --max-scan-rows "$MAXR" --max-download-mb "$MAXB" --min-characters 500
               ;;
             aozora-clean-pilot)
@@ -218,7 +227,7 @@ jobs:
           esac
 
       - name: Run 10-dimension audit on quarantine and export redacted copies only
-        if: always()
+        if: steps.extract.outcome == 'success' && always()
         working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
         shell: bash
         run: |
@@ -232,7 +241,7 @@ jobs:
             --policy-a-source "reactjs/ja.react.dev:src/content"
 
       - name: Validate JSONL schema and confirm data/raw was never populated by collectors
-        if: always()
+        if: steps.extract.outcome == 'success' && always()
         working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
         shell: bash
         run: |
@@ -249,12 +258,12 @@ jobs:
           PY
 
       - name: Build reports-only SHA256 manifest
-        if: always()
+        if: steps.extract.outcome == 'success' && always()
         working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
         run: python scripts/write_checksums.py --root reports --output reports/REPORTS_SHA256SUMS.txt
 
       - name: Upload redacted audit outputs and reports (NEVER raw quarantine)
-        if: always()
+        if: steps.extract.outcome == 'success' && always()
         uses: actions/upload-artifact@v4
         with:
           name: HSSM-Corpus-Redacted-Audit-v0.3-${{ github.run_number }}
