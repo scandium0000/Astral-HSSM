@@ -90,7 +90,12 @@ jobs:
           test -f HSSM_Corpus_Seed_v0.3.zip || { echo "Upload HSSM_Corpus_Seed_v0.3.zip together with this workflow" >&2; exit 1; }
           mkdir -p corpus_work
           unzip -q HSSM_Corpus_Seed_v0.3.zip -d corpus_work
+          test -f HSSM_Corpus_Seed_v0.3.1_PATCH.zip || { echo "Upload HSSM_Corpus_Seed_v0.3.1_PATCH.zip to the repository root" >&2; exit 1; }
+          unzip -oq HSSM_Corpus_Seed_v0.3.1_PATCH.zip -d corpus_work
           test -f "$PKG_DIR/scripts/audit_corpus.py"
+          test -f "$PKG_DIR/scripts/audit_japanese_article_structure.py"
+          rm -rf "$PKG_DIR/run_reports/current"
+          mkdir -p "$PKG_DIR/run_reports/current"
           test -f "$PKG_DIR/scripts/filter_chinese_webtext2.py"
           test -f "$PKG_DIR/data/quarantine/author_claimed_authorized/author_novel_chapters.jsonl"
           echo "package_ready=true" >> "$GITHUB_OUTPUT"
@@ -120,7 +125,7 @@ jobs:
           python scripts/validate_seed_corpus.py
           # tests import corpus_core as a top-level module, while the file is in scripts/.
           export PYTHONPATH="$PWD/scripts${PYTHONPATH:+:$PYTHONPATH}"
-          python -m pytest -q tests
+          python -m pytest -q tests --junitxml run_reports/current/pytest-junit.xml
 
       - name: Run selected mode (quarantine only)
         if: steps.extract.outcome == 'success' && steps.validate.outcome == 'success'
@@ -131,7 +136,7 @@ jobs:
           set -euo pipefail
           MODE="${{ inputs.mode }}"
           QROOT="data/quarantine"
-          MROOT="reports/collector_manifests"
+          MROOT="run_reports/current/collector_manifests"
           mkdir -p "$MROOT"
           MAXD="${{ inputs.max_documents }}"
           MAXR="${{ inputs.max_scan_rows }}"
@@ -232,13 +237,23 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p reports/redacted_quarantine
+          mkdir -p run_reports/current/redacted_quarantine
           python scripts/audit_corpus.py \
             --input data/quarantine \
-            --output-dir reports/redacted_quarantine \
-            --report-dir reports \
+            --output-dir run_reports/current/redacted_quarantine \
+            --report-dir run_reports/current \
             --policy-a-source "reactjs/zh-hans.react.dev:src/content" \
             --policy-a-source "reactjs/ja.react.dev:src/content"
+
+      - name: Run Japanese article structure audit on redacted copies only
+        if: steps.extract.outcome == 'success' && always()
+        working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/audit_japanese_article_structure.py \
+            --input-dir run_reports/current/redacted_quarantine \
+            --output-dir run_reports/current
 
       - name: Validate JSONL schema and confirm data/raw was never populated by collectors
         if: steps.extract.outcome == 'success' && always()
@@ -246,28 +261,51 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p reports
-          python scripts/validate_corpus.py --input data/quarantine --output reports/schema_validation.json
+          python scripts/validate_corpus.py --input data/quarantine --output run_reports/current/schema_validation.json
           python - <<'PY'
           from pathlib import Path
           raw = Path("data/raw")
-          files = list(raw.glob("*.jsonl")) if raw.exists() else []
+          files = list(raw.rglob("*.jsonl")) if raw.exists() else []
           if files:
               raise SystemExit(f"Collectors must never write data/raw JSONL: {files}")
           print("Safety assertion passed: no collector-written data/raw JSONL.")
           PY
 
+      - name: Write current-run metadata
+        if: steps.extract.outcome == 'success' && always()
+        working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
+        shell: bash
+        env:
+          RUN_MODE: ${{ inputs.mode }}
+          RUN_NUMBER: ${{ github.run_number }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path("run_reports/current/run_metadata.json")
+          out.parent.mkdir(parents=True, exist_ok=True)
+          out.write_text(json.dumps({
+              "audit_pipeline": "0.3.1",
+              "workflow_mode": os.environ.get("RUN_MODE"),
+              "github_run_number": os.environ.get("RUN_NUMBER"),
+              "github_commit_sha": os.environ.get("COMMIT_SHA"),
+              "artifact_scope": "current_run_only_redacted_outputs_and_reports",
+              "raw_quarantine_uploaded": False,
+          }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
+
       - name: Build reports-only SHA256 manifest
         if: steps.extract.outcome == 'success' && always()
         working-directory: corpus_work/HSSM_Corpus_Seed_v0.3
-        run: python scripts/write_checksums.py --root reports --output reports/REPORTS_SHA256SUMS.txt
+        run: python scripts/write_checksums.py --root run_reports/current --output run_reports/current/REPORTS_SHA256SUMS.txt
 
       - name: Upload redacted audit outputs and reports (NEVER raw quarantine)
         if: steps.extract.outcome == 'success' && always()
         uses: actions/upload-artifact@v4
         with:
-          name: HSSM-Corpus-Redacted-Audit-v0.3-${{ github.run_number }}
+          name: HSSM-Corpus-Redacted-Audit-v0.3.1-${{ github.run_number }}
           path: |
-            corpus_work/HSSM_Corpus_Seed_v0.3/reports/
+            corpus_work/HSSM_Corpus_Seed_v0.3/run_reports/current/
           if-no-files-found: error
           retention-days: 30
