@@ -1,0 +1,381 @@
+name: HSSM 2.1.6 Pretraining Freeze RC1
+
+on:
+  workflow_dispatch:
+    inputs:
+      training_mode:
+        description: "validate-only runs CPU checks; real-data-pretrain requires the labeled self-hosted GPU runner"
+        type: choice
+        required: true
+        default: validate-only
+        options:
+          - validate-only
+          - real-data-pretrain
+      allowed_licenses:
+        description: "Comma-separated exact license IDs that are approved for this corpus"
+        type: string
+        required: true
+        default: "CC0-1.0"
+      steps:
+        description: "Total target optimizer steps for this run; keep this unchanged when resuming"
+        type: number
+        required: true
+        default: 1000
+      max_steps_this_run:
+        description: "Optional additional steps for this invocation; 0 means continue to the total target"
+        type: number
+        required: true
+        default: 0
+      sequence_length:
+        description: "RC1 training sequence length; 512..4096 Tokens, divisible by 512 (128K not qualified)"
+        type: number
+        required: true
+        default: 4096
+      batch_size:
+        description: "Per-step batch size"
+        type: number
+        required: true
+        default: 1
+      minimum_train_tokens:
+        description: "Minimum real training tokens required after corpus preparation"
+        type: number
+        required: true
+        default: 10000000
+      resume:
+        description: "Resume from runs/pretraining/checkpoint.pt on a persistent self-hosted runner"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hssm-pretraining-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  freeze-audit:
+    name: Freeze lock, tests, and exact 1.5B shape audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONPATH: "."
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+      - name: Expand the freeze source archive while preserving uploaded real corpus
+        shell: bash
+        run: |
+          python - <<'PY'
+          import shutil, tempfile, zipfile
+          from pathlib import Path
+          archive = Path("HSSM_2_1_6_Pretraining_Freeze_RC1.zip")
+          if not archive.is_file():
+              raise SystemExit("Missing HSSM_2_1_6_Pretraining_Freeze_RC1.zip in repository root")
+          with tempfile.TemporaryDirectory(prefix="hssm-freeze-src-") as temporary:
+              with zipfile.ZipFile(archive) as package:
+                  package.extractall(temporary)
+              roots = [path.parent for path in Path(temporary).rglob("pyproject.toml")]
+              if len(roots) != 1:
+                  raise SystemExit(f"Expected exactly one packaged pyproject.toml, found {len(roots)}")
+              source_root = roots[0]
+              workspace = Path.cwd()
+              copied = 0
+              for source in source_root.rglob("*"):
+                  relative = source.relative_to(source_root)
+                  if relative.parts[:2] == ("data", "raw") and source.suffix.lower() == ".jsonl":
+                      continue
+                  target = workspace / relative
+                  if source.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(source, target)
+                      copied += 1
+              if not (workspace / "hssm2" / "__init__.py").is_file():
+                  raise SystemExit("Freeze archive extraction did not produce the hssm2 package")
+              print(f"Expanded {copied} source files; preserved uploaded data/raw/*.jsonl files")
+          PY
+
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install frozen CPU validation dependencies
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy==2.3.5 safetensors==0.7.0 cryptography==46.0.4 sentencepiece==0.2.1 pytest==9.0.2
+          python -m pip install --no-deps -e .
+
+      - name: Verify architecture and source freeze lock
+        run: |
+          mkdir -p artifacts/reports
+          python -m scripts.check_pretraining_freeze --manifest freeze/FREEZE_MANIFEST.json --output artifacts/reports/freeze-check.json
+
+      - name: Compile Python sources
+        run: python -m compileall -q hssm2 scripts ches tests
+
+      - name: Run complete test suite
+        run: python -m pytest -q
+
+      - name: Recompute exact target parameter and optimizer-state budget
+        run: |
+          python -m scripts.audit_training_readiness \
+            --config freeze/hssm2_1p5b_pretraining_freeze.json \
+            --expected-parameters 1495810051 \
+            --json-out artifacts/reports/target-parameter-audit.json
+
+      - name: Upload freeze audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hssm-pretraining-freeze-audit
+          path: artifacts/reports/
+          if-no-files-found: warn
+          retention-days: 30
+
+  real-corpus-pretraining:
+    name: Build licensed real corpus and train the frozen 1.5B model
+    if: ${{ inputs.training_mode == 'real-data-pretrain' }}
+    needs: freeze-audit
+    runs-on: [self-hosted, linux, x64, hssm-gpu]
+    timeout-minutes: 360
+    env:
+      OMP_NUM_THREADS: "8"
+      MKL_NUM_THREADS: "8"
+      PYTHONPATH: "."
+      ALLOWED_LICENSES: ${{ inputs.allowed_licenses }}
+      TRAIN_STEPS: ${{ inputs.steps }}
+      MAX_STEPS_THIS_RUN: ${{ inputs.max_steps_this_run }}
+      SEQUENCE_LENGTH: ${{ inputs.sequence_length }}
+      BATCH_SIZE: ${{ inputs.batch_size }}
+      MINIMUM_TRAIN_TOKENS: ${{ inputs.minimum_train_tokens }}
+      RESUME_RUN: ${{ inputs.resume }}
+      HSSM_CHECKPOINT_HMAC_KEY: ${{ secrets.HSSM_CHECKPOINT_HMAC_KEY }}
+    steps:
+      - name: Checkout selected branch
+        uses: actions/checkout@v4
+        with:
+          clean: false
+      - name: Expand the freeze source archive while preserving uploaded real corpus
+        shell: bash
+        run: |
+          python - <<'PY'
+          import shutil, tempfile, zipfile
+          from pathlib import Path
+          archive = Path("HSSM_2_1_6_Pretraining_Freeze_RC1.zip")
+          if not archive.is_file():
+              raise SystemExit("Missing HSSM_2_1_6_Pretraining_Freeze_RC1.zip in repository root")
+          with tempfile.TemporaryDirectory(prefix="hssm-freeze-src-") as temporary:
+              with zipfile.ZipFile(archive) as package:
+                  package.extractall(temporary)
+              roots = [path.parent for path in Path(temporary).rglob("pyproject.toml")]
+              if len(roots) != 1:
+                  raise SystemExit(f"Expected exactly one packaged pyproject.toml, found {len(roots)}")
+              source_root = roots[0]
+              workspace = Path.cwd()
+              copied = 0
+              for source in source_root.rglob("*"):
+                  relative = source.relative_to(source_root)
+                  if relative.parts[:2] == ("data", "raw") and source.suffix.lower() == ".jsonl":
+                      continue
+                  target = workspace / relative
+                  if source.is_dir():
+                      target.mkdir(parents=True, exist_ok=True)
+                  else:
+                      target.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(source, target)
+                      copied += 1
+              if not (workspace / "hssm2" / "__init__.py").is_file():
+                  raise SystemExit("Freeze archive extraction did not produce the hssm2 package")
+              print(f"Expanded {copied} source files; preserved uploaded data/raw/*.jsonl files")
+          PY
+
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install frozen training dependencies (GPU PyTorch must be preinstalled on the runner)
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install numpy==2.3.5 safetensors==0.7.0 cryptography==46.0.4 sentencepiece==0.2.1
+          python -m pip install --no-deps -e .
+          python - <<'PY'
+          import torch
+          if torch.__version__.split("+")[0] != "2.10.0":
+              raise SystemExit(f"Expected preinstalled torch==2.10.0, found {torch.__version__}")
+          if not torch.cuda.is_available() or torch.version.cuda is None or torch.version.hip is not None:
+              raise SystemExit("The self-hosted runner must provide the pinned NVIDIA CUDA PyTorch build")
+          print(f"torch={torch.__version__} cuda_runtime={torch.version.cuda}")
+          PY
+
+      - name: Verify freeze lock on the actual training runner
+        run: python -m scripts.check_pretraining_freeze --manifest freeze/FREEZE_MANIFEST.json
+
+      - name: Qualify visible CUDA device before model allocation
+        shell: bash
+        run: |
+          nvidia-smi
+          python - <<'PY'
+          import json
+          import torch
+          if not torch.cuda.is_available() or torch.version.cuda is None or torch.version.hip is not None:
+              raise SystemExit("NVIDIA CUDA is unavailable; refusing CPU/ROCm fallback in this RC1 profile")
+          if torch.cuda.device_count() != 1:
+              raise SystemExit(f"This RC1 supports exactly one visible GPU; found {torch.cuda.device_count()}")
+          prop = torch.cuda.get_device_properties(0)
+          free_bytes, total_bytes = torch.cuda.mem_get_info(0)
+          if total_bytes < 80_000_000_000:
+              raise SystemExit(f"GPU VRAM {total_bytes} bytes is below the RC1 admission threshold of 80,000,000,000 bytes")
+          if free_bytes < 70_000_000_000:
+              raise SystemExit(f"Free GPU VRAM {free_bytes} bytes is below the RC1 admission threshold of 70,000,000,000 bytes")
+          if not torch.cuda.is_bf16_supported():
+              raise SystemExit("This GPU does not report BF16 support; the frozen training profile requires BF16 autocast")
+          report = {
+              "device_name": prop.name,
+              "total_vram_bytes": int(total_bytes),
+              "free_vram_bytes": int(free_bytes),
+              "compute_capability": list(torch.cuda.get_device_capability(0)),
+              "torch_version": torch.__version__,
+              "bf16_supported": True,
+              "qualification_note": "Admission check only; it is not proof that the full sequence/batch fits until the first real forward/backward pass succeeds."
+          }
+          from pathlib import Path
+          Path("artifacts/reports").mkdir(parents=True, exist_ok=True)
+          Path("artifacts/reports/gpu-preflight.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Build tokenizer and document-aware real-text corpus
+        shell: bash
+        run: |
+          test -d data/raw || { echo "Missing data/raw/*.jsonl. Upload real licensed JSONL corpus files first." >&2; exit 1; }
+          find data/raw -type f -name '*.jsonl' -print -quit | grep -q . || { echo "No data/raw/**/*.jsonl files found. Random-token fallback is disabled." >&2; exit 1; }
+          test -n "$ALLOWED_LICENSES" || { echo "allowed_licenses input must not be empty" >&2; exit 1; }
+          python -m scripts.build_pretraining_data \
+            --input-dir data/raw \
+            --output-dir artifacts/corpus \
+            --vocab-size 65536 \
+            --validation-percent 2 \
+            --allowed-licenses "$ALLOWED_LICENSES"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path("artifacts/corpus/tokens")
+          summary = json.loads((root / "prepare_summary.json").read_text())
+          train_tokens = int(summary["train"]["tokens"])
+          validation_tokens = int(summary["validation"]["tokens"])
+          minimum = int(os.environ["MINIMUM_TRAIN_TOKENS"])
+          if train_tokens < minimum:
+              raise SystemExit(f"Real corpus has {train_tokens} training tokens; minimum required is {minimum}")
+          if validation_tokens <= 0:
+              raise SystemExit("The real validation split is empty")
+          for split in ("train", "validation"):
+              manifest = json.loads((root / f"{split}.manifest.json").read_text())
+              if manifest["vocab_size"] != 65536 or not manifest.get("tokenizer_fingerprint_sha256"):
+                  raise SystemExit(f"{split} manifest violates frozen tokenizer contract")
+          print(f"real_train_tokens={train_tokens}")
+          print(f"real_validation_tokens={validation_tokens}")
+          PY
+
+      - name: Train from random initialization on real text
+        shell: bash
+        run: |
+          SEQ="$SEQUENCE_LENGTH"
+          if (( SEQ < 512 || SEQ > 4096 || SEQ % 512 != 0 )); then
+            echo "RC1 sequence_length must be between 512 and 4096 and divisible by 512; 128K is not hardware-qualified" >&2
+            exit 1
+          fi
+          mkdir -p runs/pretraining artifacts/model artifacts/reports
+          RESUME_ARGS=()
+          RUN_LIMIT_ARGS=()
+          if [[ "$MAX_STEPS_THIS_RUN" != "0" ]]; then
+            if [[ ! "$MAX_STEPS_THIS_RUN" =~ ^[0-9]+$ ]] || (( MAX_STEPS_THIS_RUN < 1 )); then
+              echo "max_steps_this_run must be zero or a positive integer" >&2
+              exit 1
+            fi
+            RUN_LIMIT_ARGS+=(--max-steps-this-run "$MAX_STEPS_THIS_RUN")
+          fi
+          if [[ "$RESUME_RUN" == "true" ]]; then
+            test -f runs/pretraining/checkpoint.pt || { echo "Resume requested but checkpoint is absent on this persistent runner" >&2; exit 1; }
+            RESUME_ARGS+=(--resume)
+          fi
+          python -m scripts.train \
+            --config freeze/hssm2_1p5b_pretraining_freeze.json \
+            --data artifacts/corpus/tokens/train.bin \
+            --manifest artifacts/corpus/tokens/train.manifest.json \
+            --validation-data artifacts/corpus/tokens/validation.bin \
+            --validation-manifest artifacts/corpus/tokens/validation.manifest.json \
+            --seq-len "$SEQ" \
+            --chunk-len 512 \
+            --bptt-horizon-chunks 8 \
+            --batch "$BATCH_SIZE" \
+            --steps "$TRAIN_STEPS" \
+            --save-every 100 \
+            --eval-every 100 \
+            --eval-batches 4 \
+            --metrics-file artifacts/reports/validation-metrics.jsonl \
+            --runtime-report artifacts/reports/runtime-selection.json \
+            --lr 0.0001 \
+            --min-lr-ratio 0.1 \
+            --warmup-steps 100 \
+            --weight-decay 0.1 \
+            --activation-checkpointing selective \
+            --device cuda \
+            --amp bf16 \
+            --checkpoint runs/pretraining/checkpoint.pt \
+            --safetensors-output artifacts/model/hssm-2.1.6-pretraining-rc1.safetensors \
+            "${RESUME_ARGS[@]}" \
+            "${RUN_LIMIT_ARGS[@]}"
+
+      - name: Verify exported Safetensors model metadata and hash
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from safetensors import safe_open
+          path = Path("artifacts/model/hssm-2.1.6-pretraining-rc1.safetensors")
+          if not path.is_file() or path.stat().st_size == 0:
+              raise SystemExit("Safetensors model weights were not exported")
+          with safe_open(str(path), framework="pt", device="cpu") as handle:
+              metadata = handle.metadata() or {}
+              if metadata.get("hssm2_format") != "hssm2-model-weights-safetensors-v1":
+                  raise SystemExit("Unexpected HSSM Safetensors format metadata")
+              config = json.loads(metadata["config_json"])
+              if config.get("vocab_size") != 65536 or config.get("d_model") != 2048:
+                  raise SystemExit("Exported model configuration does not match the freeze config")
+              tensor_count = len(handle.keys())
+          digest = hashlib.sha256(path.read_bytes()).hexdigest()
+          report = {"path": str(path), "bytes": path.stat().st_size, "sha256": digest, "tensor_count": tensor_count, "format": metadata["hssm2_format"]}
+          Path("artifacts/reports/safetensors-verification.json").write_text(json.dumps(report, indent=2) + "\n")
+          print(json.dumps(report, indent=2))
+          PY
+
+      - name: Upload real-corpus training outputs (not raw corpus)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hssm-2-1-6-pretraining-rc1-real-data-run
+          path: |
+            artifacts/model/*.safetensors
+            artifacts/reports/
+            artifacts/corpus/corpus_build_manifest.json
+            artifacts/corpus/tokenizer/*.model
+            artifacts/corpus/tokenizer/*.vocab
+            artifacts/corpus/tokenizer/*.tokenizer.json
+            artifacts/corpus/tokens/*.manifest.json
+            artifacts/corpus/tokens/prepare_summary.json
+          if-no-files-found: warn
+          retention-days: 90
