@@ -43,6 +43,7 @@ def inspect_row(row, languages, min_reviews=1, min_chars=20):
         "role": row.get("role"), "parent_id": row.get("parent_id"), "message_tree_id": row.get("message_tree_id"),
         "message_id": row.get("message_id"), "synthetic": False, "deleted": False,
         "cleaned_text_sha256": digest, "split": None, "quarantine_status": "quarantine_unapproved",
+        "training_stage": "sft_dialogue_reserve_only_quarantined",
     }, None
 
 def main():
