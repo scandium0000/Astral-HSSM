@@ -102,7 +102,7 @@ jobs:
           set -euo pipefail
           python -m pip install --upgrade pip
           python -m pip install \
-            'requests>=2.31,<3' 'pyarrow>=15,<20' 'fsspec>=2024.2' 'zstandard>=0.22,<1' \
+            'requests>=2.31,<3' 'aiohttp>=3.9,<4' 'pyarrow>=15,<20' 'fsspec>=2024.2' 'zstandard>=0.22,<1' \
             'jsonschema>=4.21,<5' 'pytest>=8,<10'
 
       - name: Install legacy datasets client only for legacy pilots
