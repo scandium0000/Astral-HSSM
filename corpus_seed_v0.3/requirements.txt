@@ -1,0 +1,6 @@
+requests>=2.31,<3
+pyarrow>=15,<20
+fsspec>=2024.2
+zstandard>=0.22,<1
+jsonschema>=4.21,<5
+pytest>=8,<10

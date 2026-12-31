@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HSSM Data Source Unified Evaluation Entry",
+  "type": "object",
+  "required": ["dataset_name", "source_url", "upstream_source", "license", "license_url", "license_scope", "language", "source_traceability", "training_eligibility", "review_notes"],
+  "properties": {
+    "dataset_name": {"type": "string"}, "source_url": {"type": "string"},
+    "upstream_source": {"type": ["string", "null"]}, "license": {"type": "string"},
+    "license_url": {"type": ["string", "null"]}, "license_scope": {"type": "string"},
+    "language": {"type": ["string", "array"]}, "document_count": {"type": ["integer", "null", "string"]},
+    "token_count": {"type": ["integer", "null", "string"]}, "token_count_basis": {"type": ["string", "null"]},
+    "average_length": {"type": ["number", "null"]}, "duplicate_rate": {"type": ["number", "null"]},
+    "quality_score": {"type": ["string", "number", "null"]}, "pii_status": {"type": ["string", "null"]},
+    "source_traceability": {"type": "string"}, "training_eligibility": {"type": "string", "pattern": "^[ABCD]($| )"},
+    "review_notes": {"type": "string"}, "pinned_revision": {"type": ["string", "null"]},
+    "actual_file_structure": {"type": ["string", "null"]}, "pilot_performed": {"type": "boolean"}
+  },
+  "additionalProperties": true
+}
