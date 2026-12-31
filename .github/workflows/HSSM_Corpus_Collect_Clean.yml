@@ -1,0 +1,98 @@
+name: HSSM Corpus Collect and Clean
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Choose a safe corpus operation"
+        required: true
+        type: choice
+        options:
+          - validate-seed
+          - common-corpus-pilot
+        default: validate-seed
+      max_documents:
+        description: "Maximum accepted documents for the streaming pilot"
+        required: true
+        type: number
+        default: 1000
+      max_scan_rows:
+        description: "Maximum rows scanned in the remote stream"
+        required: true
+        type: number
+        default: 250000
+      languages:
+        description: "Comma-separated language codes"
+        required: true
+        type: string
+        default: "en,zh,ja"
+      allow_licenses:
+        description: "Exact per-document license allow-list (comma-separated)"
+        required: true
+        type: string
+        default: "CC0-1.0,CC BY 4.0"
+
+permissions:
+  contents: read
+
+jobs:
+  corpus-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Extract corpus seed package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f HSSM_Corpus_Seed_v0.1.zip
+          unzip -q -o HSSM_Corpus_Seed_v0.1.zip -d .
+          test -f HSSM_Corpus_Seed_v0.1/scripts/validate_seed_corpus.py
+
+      - name: Validate author corpus candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python HSSM_Corpus_Seed_v0.1/scripts/validate_seed_corpus.py
+
+      - name: Install streaming dataset dependencies
+        if: ${{ inputs.mode == 'common-corpus-pilot' }}
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install 'datasets>=3,<5'
+
+      - name: Stream and filter Common Corpus pilot
+        if: ${{ inputs.mode == 'common-corpus-pilot' }}
+        shell: bash
+        env:
+          MAX_DOCUMENTS: ${{ inputs.max_documents }}
+          MAX_SCAN_ROWS: ${{ inputs.max_scan_rows }}
+          LANGUAGES: ${{ inputs.languages }}
+          ALLOW_LICENSES: ${{ inputs.allow_licenses }}
+        run: |
+          set -euo pipefail
+          python HSSM_Corpus_Seed_v0.1/scripts/filter_common_corpus.py \
+            --max-documents "$MAX_DOCUMENTS" \
+            --max-scan-rows "$MAX_SCAN_ROWS" \
+            --languages "$LANGUAGES" \
+            --allow-licenses "$ALLOW_LICENSES"
+
+      - name: Upload quarantined candidates and reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: HSSM-Corpus-Candidates-${{ github.run_number }}
+          path: |
+            HSSM_Corpus_Seed_v0.1/data/quarantine/**/*.jsonl
+            HSSM_Corpus_Seed_v0.1/reports/*.json
+            HSSM_Corpus_Seed_v0.1/reports/*.md
+          if-no-files-found: warn
+          retention-days: 14
