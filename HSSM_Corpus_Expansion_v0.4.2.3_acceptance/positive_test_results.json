@@ -1,0 +1,22 @@
+{
+  "generated_at_utc": "2027-01-01T01:30:35.608822+00:00",
+  "scanner_self_tests": {
+    "return_code": 0,
+    "output": ".................                                                        [100%]\n17 passed in 0.16s",
+    "passed": true
+  },
+  "overlay_positive": {
+    "ran": true,
+    "return_code": 0,
+    "baseline_unchanged": true,
+    "output_identical_to_full_package": true,
+    "output_diff_files": [],
+    "ok": true,
+    "stderr": ""
+  },
+  "package_integrity": {
+    "full_zip_crc_ok": true,
+    "overlay_zip_crc_ok": true,
+    "internal_checksums_exact_match": true
+  }
+}

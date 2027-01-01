@@ -1,0 +1,119 @@
+== BUILD LOG (build_v0423.py) ==
+{
+  "status": "passed",
+  "pipeline_version": "hssm-corpus-expansion-0.4.2.3",
+  "records": 1640,
+  "total_characters": 75061916,
+  "tiers": {
+    "A": 382,
+    "C": 1258
+  },
+  "fixed_targets_match": true,
+  "derived_field_mismatch_count": 0,
+  "schema": {
+    "status": "passed",
+    "error_count": 0,
+    "warning_count": 0
+  },
+  "package_pii_scan": {
+    "scanner_version": "hssm-package-pii-scan-0.4.2.3",
+    "status": "passed",
+    "files_discovered": 30,
+    "text_files_scanned": 30,
+    "binary_files_count": 0,
+    "unreviewed_binary_files_count": 0,
+    "raw_heuristic_hit_count": 22,
+    "raw_hits_by_type": {
+      "luhn_card_number": 11,
+      "mobile_phone": 11
+    },
+    "hash_field_filtered_hit_count": 22,
+    "hash_field_filtered_by_type": {
+      "luhn_card_number": 11,
+      "mobile_phone": 11
+    },
+    "unresolved_pii_hit_count": 0,
+    "unresolved_by_type": {}
+  },
+  "overlay_self_checksum": "passed",
+  "out_dir": "/root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/out/HSSM_Corpus_Expansion_v0.4.2.3_reviewed",
+  "full_zip": "/workspace/HSSM_Corpus_Expansion_v0.4.2.3_reviewed_quarantine.zip",
+  "full_zip_bytes": 57257169,
+  "full_zip_sha256": "9e032e2d1fe914cbc09178e6157d0e8e66d03dc25bc1dd1f179d3e959accb966",
+  "overlay_zip": "/workspace/HSSM_Corpus_Expansion_v0.4.2.3_audit_fix_overlay.zip",
+  "overlay_zip_bytes": 141099,
+  "overlay_zip_sha256": "0c499fb353384079006544957a220231efe9bc7a91b5fea0b79ac81a6c0fbe20"
+}
+
+== INDEPENDENT ACCEPTANCE EXECUTION LOG ==
+[2027-01-01T01:22:50.435336+00:00] == independent acceptance v0.4.2.3 start; out=/workspace/HSSM_Corpus_Expansion_v0.4.2.3_acceptance ==
+[2027-01-01T01:22:51.771771+00:00] full zip: bytes=57257169 sha256=9e032e2d1fe914cbc09178e6157d0e8e66d03dc25bc1dd1f179d3e959accb966 members=31 crc_ok=True
+[2027-01-01T01:22:51.772087+00:00] overlay zip: bytes=141099 sha256=0c499fb353384079006544957a220231efe9bc7a91b5fea0b79ac81a6c0fbe20 members=26 crc_ok=True
+[2027-01-01T01:22:52.478606+00:00] internal checksums exact set & hash match: True (30 entries, 31 files)
+[2027-01-01T01:23:19.607408+00:00] data fixed_ok=True unique=True text_hash_mismatches=0 derived_mismatches=0
+[2027-01-01T01:23:20.658621+00:00] independent schema validation errors=0 records=1640
+[2027-01-01T01:23:20.870759+00:00] five historical records ok=True
+[2027-01-01T01:23:30.602216+00:00] independent scan: status=passed files=31 raw=22 filtered=22 unresolved=0 binary=0
+[2027-01-01T01:23:30.927906+00:00] [scanner-tests] $ /root/.pyenv/versions/3.11.1/bin/python3 -m pytest -q /workspace/HSSM_Corpus_Expansion_v0.4.2.3_acceptance/independent_pii_scanner_tests.py -> rc=0
+[2027-01-01T01:23:30.927971+00:00] [scanner-tests] stdout: .................                                                        [100%] | 17 passed in 0.16s
+[2027-01-01T01:23:43.929223+00:00] [overlay-positive] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/overlay_extract/v0.4.2.3_audit_fix_overlay/apply_v0423_patch.py /tmp/ind_accept_v0423_gue5mib2/apply_positive_base /tmp/ind_accept_v0423_gue5mib2/apply_positive_out -> rc=0
+[2027-01-01T01:23:43.929297+00:00] [overlay-positive] stdout: {"baseline": "apply_positive_base", "output": "apply_positive_out", "records": 1640, "schema_status": "passed", "pii_scan_status": "passed", "pii_unresolved_hits": 0, "overlay_integrity": "passed"}
+[2027-01-01T01:23:44.305864+00:00] [overlay-positive] ok=True baseline_unchanged=True
+[2027-01-01T01:23:44.394901+00:00] [neg-applier:wrong_baseline] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/neg_applier_wrong_baseline_overlay/apply_v0423_patch.py /tmp/ind_accept_v0423_gue5mib2/neg_applier_wrong_baseline_base /tmp/ind_accept_v0423_gue5mib2/neg_applier_wrong_baseline_out -> rc=1
+[2027-01-01T01:23:44.394947+00:00] [neg-applier:wrong_baseline] stderr: ERROR: baseline quarantine file set mismatch
+[2027-01-01T01:23:44.395089+00:00] [neg-applier:wrong_baseline] ok=True rc=1 err=ERROR: baseline quarantine file set mismatch
+[2027-01-01T01:23:44.687862+00:00] [neg-applier:tampered_baseline_jsonl] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/neg_applier_tampered_baseline_jsonl_overlay/apply_v0423_patch.py /tmp/ind_accept_v0423_gue5mib2/neg_applier_tampered_baseline_jsonl_base /tmp/ind_accept_v0423_gue5mib2/neg_applier_tampered_baseline_jsonl_out -> rc=1
+[2027-01-01T01:23:44.687922+00:00] [neg-applier:tampered_baseline_jsonl] stderr: ERROR: baseline file hash mismatch: data/quarantine/technical_docs/vue_docs_zh.jsonl
+[2027-01-01T01:23:44.806902+00:00] [neg-applier:tampered_baseline_jsonl] ok=True rc=1 err=ERROR: baseline file hash mismatch: data/quarantine/technical_docs/vue_docs_zh.jsonl
+[2027-01-01T01:23:45.453134+00:00] [neg-applier:duplicate_ids] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/neg_applier_duplicate_ids_overlay/apply_v0423_patch.py /tmp/ind_accept_v0423_gue5mib2/neg_applier_duplicate_ids_base /tmp/ind_accept_v0423_gue5mib2/neg_applier_duplicate_ids_out -> rc=1
+[2027-01-01T01:23:45.453200+00:00] [neg-applier:duplicate_ids] stderr: ERROR: baseline contains duplicate record IDs: ['vue_zh_docs_001565dbbd9e']
+[2027-01-01T01:23:45.570955+00:00] [neg-applier:duplicate_ids] ok=True rc=1 err=ERROR: baseline contains duplicate record IDs: ['vue_zh_docs_001565dbbd9e']
+[2027-01-01T01:23:45.820385+00:00] [neg-applier:overlay_modified_without_checksum_update] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/neg_applier_overlay_modified_without_checksum_update_overlay/apply_v0423_patch.py /tmp/ind_accept_v0423_gue5mib2/neg_applier_overlay_modified_without_checksum_update_base /tmp/ind_accept_v0423_gue5mib2/neg_applier_overlay_modified_without_checksum_update_out -> rc=1
+[2027-01-01T01:23:45.820434+00:00] [neg-applier:overlay_modified_without_checksum_update] stderr: ERROR: overlay integrity: hash mismatch: reports/verification_report.md
+[2027-01-01T01:23:45.941403+00:00] [neg-applier:overlay_modified_without_checksum_update] ok=True rc=1 err=ERROR: overlay integrity: hash mismatch: reports/verification_report.md
+[2027-01-01T01:23:46.202096+00:00] [neg-applier:overlay_unregistered_file] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/neg_applier_overlay_unregistered_file_overlay/apply_v0423_patch.py /tmp/ind_accept_v0423_gue5mib2/neg_applier_overlay_unregistered_file_base /tmp/ind_accept_v0423_gue5mib2/neg_applier_overlay_unregistered_file_out -> rc=1
+[2027-01-01T01:23:46.202141+00:00] [neg-applier:overlay_unregistered_file] stderr: ERROR: overlay integrity: unregistered files present: ['unregistered_extra.txt']
+[2027-01-01T01:23:46.325413+00:00] [neg-applier:overlay_unregistered_file] ok=True rc=1 err=ERROR: overlay integrity: unregistered files present: ['unregistered_extra.txt']
+[2027-01-01T01:23:46.633229+00:00] [neg-applier:overlay_missing_listed_file] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/neg_applier_overlay_missing_listed_file_overlay/apply_v0423_patch.py /tmp/ind_accept_v0423_gue5mib2/neg_applier_overlay_missing_listed_file_base /tmp/ind_accept_v0423_gue5mib2/neg_applier_overlay_missing_listed_file_out -> rc=1
+[2027-01-01T01:23:46.633272+00:00] [neg-applier:overlay_missing_listed_file] stderr: ERROR: overlay integrity: missing listed files: ['README.md']
+[2027-01-01T01:23:46.758405+00:00] [neg-applier:overlay_missing_listed_file] ok=True rc=1 err=ERROR: overlay integrity: missing listed files: ['README.md']
+[2027-01-01T01:23:46.864083+00:00] [neg-applier:existing_output] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/overlay_extract/v0.4.2.3_audit_fix_overlay/apply_v0423_patch.py /tmp/ind_accept_v0423_gue5mib2/neg_applier_existing_out_base /tmp/ind_accept_v0423_gue5mib2/neg_applier_existing_out_out -> rc=1
+[2027-01-01T01:23:46.864125+00:00] [neg-applier:existing_output] stderr: ERROR: output directory already exists: /tmp/ind_accept_v0423_gue5mib2/neg_applier_existing_out_out
+[2027-01-01T01:23:46.864234+00:00] [neg-applier:existing_output_dir] ok=True rc=1
+[2027-01-01T01:24:01.645755+00:00] [neg-applier:atomic_publish_failure] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/neg_applier_atomic_publish_failure_overlay/apply_v0423_patch.py /tmp/ind_accept_v0423_gue5mib2/neg_applier_atomic_publish_failure_base /tmp/ind_accept_v0423_gue5mib2/neg_applier_atomic_publish_failure_out -> rc=1
+[2027-01-01T01:24:01.645847+00:00] [neg-applier:atomic_publish_failure] stderr: ERROR: unexpected failure, baseline untouched: RuntimeError: simulated atomic publish failure (test-only failpoint)
+[2027-01-01T01:24:01.765857+00:00] [neg-applier:atomic_publish_failure] ok=True rc=1 err=ERROR: unexpected failure, baseline untouched: RuntimeError: simulated atomic publish failure (test-only failpoint)
+[2027-01-01T01:24:03.682020+00:00] [neg-build:tampered_baseline_jsonl] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_tampered_baseline_jsonl_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_tampered_baseline_jsonl_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_tampered_baseline_jsonl_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:24:03.682093+00:00] [neg-build:tampered_baseline_jsonl] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["json_parse_error"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:24:03.801902+00:00] [neg-build:tampered_baseline_jsonl] ok=True rc=1 errors=['json_parse_error']
+[2027-01-01T01:24:42.733398+00:00] [neg-build:modified_text_hash] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_modified_text_hash_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_modified_text_hash_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_modified_text_hash_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:24:42.733538+00:00] [neg-build:modified_text_hash] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["schema_validation_failed", "text_sha256_mismatch"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:24:42.854539+00:00] [neg-build:modified_text_hash] ok=True rc=1 errors=['schema_validation_failed', 'text_sha256_mismatch']
+[2027-01-01T01:25:22.078636+00:00] [neg-build:duplicate_id] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_duplicate_id_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_duplicate_id_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_duplicate_id_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:25:22.078717+00:00] [neg-build:duplicate_id] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["duplicate_record_ids", "schema_validation_failed"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:25:22.198501+00:00] [neg-build:duplicate_id] ok=True rc=1 errors=['duplicate_record_ids', 'schema_validation_failed']
+[2027-01-01T01:26:00.979335+00:00] [neg-build:deleted_record] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_deleted_record_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_deleted_record_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_deleted_record_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:26:00.979411+00:00] [neg-build:deleted_record] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["record_count_mismatch", "tier_C_mismatch", "total_characters_mismatch"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:26:01.115161+00:00] [neg-build:deleted_record] ok=True rc=1 errors=['record_count_mismatch', 'tier_C_mismatch', 'total_characters_mismatch']
+[2027-01-01T01:26:39.962129+00:00] [neg-build:modified_derived_field] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_modified_derived_field_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_modified_derived_field_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_modified_derived_field_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:26:39.962207+00:00] [neg-build:modified_derived_field] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["derived_field_mismatch", "total_characters_mismatch"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:26:40.083264+00:00] [neg-build:modified_derived_field] ok=True rc=1 errors=['derived_field_mismatch', 'total_characters_mismatch']
+[2027-01-01T01:27:19.041852+00:00] [neg-build:fake_email_in_body] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_fake_email_in_body_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_fake_email_in_body_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_fake_email_in_body_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:27:19.041938+00:00] [neg-build:fake_email_in_body] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["pii_scan_status_failed", "schema_validation_failed", "text_sha256_mismatch", "unresolved_pii_hits"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:27:19.165354+00:00] [neg-build:fake_email_in_body] ok=True rc=1 errors=['pii_scan_status_failed', 'schema_validation_failed', 'text_sha256_mismatch', 'unresolved_pii_hits']
+[2027-01-01T01:27:58.029434+00:00] [neg-build:hex_form_mobile_in_body] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_hex_form_mobile_in_body_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_hex_form_mobile_in_body_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_hex_form_mobile_in_body_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:27:58.029553+00:00] [neg-build:hex_form_mobile_in_body] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["pii_scan_status_failed", "schema_validation_failed", "text_sha256_mismatch", "unresolved_pii_hits"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:27:58.158449+00:00] [neg-build:hex_form_mobile_in_body] ok=True rc=1 errors=['pii_scan_status_failed', 'schema_validation_failed', 'text_sha256_mismatch', 'unresolved_pii_hits']
+[2027-01-01T01:28:37.328176+00:00] [neg-build:unreviewed_binary_file] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_unreviewed_binary_file_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_unreviewed_binary_file_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_unreviewed_binary_file_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:28:37.328295+00:00] [neg-build:unreviewed_binary_file] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["binary_files_present", "pii_scan_status_incomplete", "unreviewed_binary_files"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:28:37.457418+00:00] [neg-build:unreviewed_binary_file] ok=True rc=1 errors=['binary_files_present', 'pii_scan_status_incomplete', 'unreviewed_binary_files']
+[2027-01-01T01:29:17.323314+00:00] [neg-build:data_raw_created] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_data_raw_created_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_data_raw_created_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_data_raw_created_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:29:17.323436+00:00] [neg-build:data_raw_created] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["data_raw_present"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:29:17.452197+00:00] [neg-build:data_raw_created] ok=True rc=1 errors=['data_raw_present']
+[2027-01-01T01:29:56.061664+00:00] [neg-build:record_marked_approved] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_record_marked_approved_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_record_marked_approved_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_record_marked_approved_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:29:56.061742+00:00] [neg-build:record_marked_approved] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["training_approval_present"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:29:56.188874+00:00] [neg-build:record_marked_approved] ok=True rc=1 errors=['training_approval_present']
+[2027-01-01T01:30:35.463164+00:00] [neg-build:split_modified] $ /root/.pyenv/versions/3.11.1/bin/python3 /tmp/ind_accept_v0423_gue5mib2/full_extract/HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py --baseline-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_split_modified_base --out-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_split_modified_out --deliver-dir /tmp/ind_accept_v0423_gue5mib2/neg_build_split_modified_deliver --metadata-overlay-zip /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/v0423_baseline/HSSM_Corpus_Expansion_v0.4.2.1_audit_fix_overlay.zip --skip-baseline-zip-check -> rc=1
+[2027-01-01T01:30:35.463259+00:00] [neg-build:split_modified] stderr: {"status": "failed", "pipeline_version": "hssm-corpus-expansion-0.4.2.3", "errors": ["schema_validation_failed", "split_not_null"], "note": "baseline validation failed; nothing copied"}
+[2027-01-01T01:30:35.595370+00:00] [neg-build:split_modified] ok=True rc=1 errors=['schema_validation_failed', 'split_not_null']
+[2027-01-01T01:30:35.609737+00:00] acceptance status=PASS failures=[]

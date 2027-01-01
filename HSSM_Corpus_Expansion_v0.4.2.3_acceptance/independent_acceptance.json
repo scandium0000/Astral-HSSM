@@ -1,0 +1,936 @@
+{
+  "generated_at_utc": "2027-01-01T01:22:50.435709+00:00",
+  "acceptance_version": "independent-acceptance-v0.4.2.3",
+  "categories": {
+    "independent_actual_verification": [
+      "ZIP CRC32（逐成员独立 zlib 校验）与内部 checksums.sha256 文件集合/哈希独立复核通过",
+      "1,640 条记录独立解析：固定指标全部匹配；ID 唯一；正文 SHA-256 与 13 类派生字段独立重算 0 不一致；删除/恢复记录集合正确；split/quarantine/training 状态与无 data/raw 全部通过",
+      "独立 jsonschema 校验 1640 条记录 0 错误",
+      "五条历史脱敏记录正文与 v0.4.2.2 完全一致、SHA-256 正确、独立扫描 0、pii_finding_count=0/types=[]、保持 C 类人工复核冻结",
+      "独立全包 PII 扫描（独立实现）覆盖 31 个文件，原始命中 22、字段级哈希误报 22、未解决 0、二进制 0、解析错误 0",
+      "Overlay 正向应用输出与完整包逐文件一致，基线目录哈希不变",
+      "Overlay 负面测试 8 项全部按预期拒绝（错误基线、篡改基线、重复 ID、已存在输出、Overlay 改文件未更新校验和、未登记文件、缺失文件、原子发布失败），且基线未变、无部分输出、临时目录已清理",
+      "构建 fail-closed 故障注入测试 11 项全部按预期非零退出且不发布输出（篡改 JSONL、改正文哈希、重复 ID、删记录、改派生字段、正文加入虚构邮箱、正文加入十六进制形式虚构手机号、未审核二进制、创建 data/raw、改为已批准、修改 split），失败原因明确记录"
+    ],
+    "build_script_self_check": [
+      "生产扫描器独立测试文件 17 passed in 0.16s（虚构标记、字段级哈希白名单、纯文本/未知字段/解析失败不豁免、二进制 incomplete）",
+      "构建阶段自产报告存在且与数据一致（schema_validation.json、package_pii_scan.json、data_integrity_verification.json、corpus_summary.json）；这些仅作为构建自检记录，不作为独立复验依据"
+    ],
+    "supported_only_by_reports": [
+      "上游来源版权/许可法域结论、Seed v0.3 历史去重过程调用结果沿用既有构建报告，本轮未重新访问上游数据源或做法律核验",
+      "v0.4.2→v0.4.2.1 元数据更新 1,572 条的计数来自仓库 v0.4.2.1 Overlay 的 record_updates.jsonl 行数统计（已独立读取 zip 计数），历史逐条应用过程未重放"
+    ],
+    "not_verified": [
+      "仓库工作流引用的 scripts/audit_corpus.py 10 维审计不在公开 ZIP 资产中，无法复跑",
+      "未执行 GitHub Actions 工作流；未重新下载上游语料；tokenizer 未冻结，无法生成真实 Token 统计",
+      "人工终审、68 条同 URL 冲突/近似重复记录复核、5 条 PII 冻结记录及青空 91 条过渡期候选的人工确认尚未完成；PII 扫描为启发式，零命中不等于绝对无个人信息"
+    ]
+  },
+  "deliverables": {
+    "full_zip": {
+      "path": "/workspace/HSSM_Corpus_Expansion_v0.4.2.3_reviewed_quarantine.zip",
+      "bytes": 57257169,
+      "sha256": "9e032e2d1fe914cbc09178e6157d0e8e66d03dc25bc1dd1f179d3e959accb966",
+      "member_count": 31,
+      "crc_all_ok": true,
+      "members": [
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/README.md",
+          "bytes": 1103,
+          "compressed_bytes": 802,
+          "crc32": "eef342fd",
+          "crc_ok": true,
+          "sha256": "cd579410695f963630d97ad3f963734a251c372ddd76847473047250ca82b7e2"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/data/quarantine/encyclopedia_sample/wikipedia_sample_zh_ja_en.jsonl",
+          "bytes": 10038457,
+          "compressed_bytes": 3109624,
+          "crc32": "e58a5ef7",
+          "crc_ok": true,
+          "sha256": "65b762900e0168dc6feaeab1e0fb970227866e002e43fc97290824d6abe95e09"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/data/quarantine/public_domain_literature/aozora_bunko_public_domain.jsonl",
+          "bytes": 22105170,
+          "compressed_bytes": 7130187,
+          "crc32": "7744320b",
+          "crc_ok": true,
+          "sha256": "4a22931845377110a06071832a93000f84922d9232850ea9e3b936ab0ba35d5c"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/data/quarantine/public_domain_literature/gutenberg_curated_classics.jsonl",
+          "bytes": 110962092,
+          "compressed_bytes": 45810492,
+          "crc32": "f285ac82",
+          "crc_ok": true,
+          "sha256": "c003946b3abc9679da9223bf0e9edb987673c747406b3e1f6633124e0114e3db"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/data/quarantine/technical_docs/react_docs_en.jsonl",
+          "bytes": 1590759,
+          "compressed_bytes": 365659,
+          "crc32": "6f208820",
+          "crc_ok": true,
+          "sha256": "9813ea8b9ab5582624c61567ebb3cd902504c4d1834ad25c115117c2ee310153"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/data/quarantine/technical_docs/react_docs_ja.jsonl",
+          "bytes": 646285,
+          "compressed_bytes": 150202,
+          "crc32": "f2df5ae2",
+          "crc_ok": true,
+          "sha256": "daf704e5da7f9fa65ce18eea3e4320d17a7bfb079280399698f37345ad276d6d"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/data/quarantine/technical_docs/react_docs_zh.jsonl",
+          "bytes": 734116,
+          "compressed_bytes": 185527,
+          "crc32": "9990a944",
+          "crc_ok": true,
+          "sha256": "c6f55b8b1fb00c759a539794ab05f3b598266cddbb5102bbb4e3c6e7b50ae9f8"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/data/quarantine/technical_docs/vue_docs_ja.jsonl",
+          "bytes": 711124,
+          "compressed_bytes": 179205,
+          "crc32": "d14bab4f",
+          "crc_ok": true,
+          "sha256": "48857c70ac5588b51379d4f993a34945b64a1a60654d1ba23371b2d2c5be34a0"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/data/quarantine/technical_docs/vue_docs_zh.jsonl",
+          "bytes": 563972,
+          "compressed_bytes": 189110,
+          "crc32": "9b5ddca0",
+          "crc_ok": true,
+          "sha256": "a385a2ff29c5b0344a388c9704cfb9fa0ffb4a3a46e357640ebcd6efe1d79354"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/data/registry/source_registry_addition.json",
+          "bytes": 13457,
+          "compressed_bytes": 3151,
+          "crc32": "881aaa0c",
+          "crc_ok": true,
+          "sha256": "b44da70b52528ace0c0ac72724b573f20909c803f36b8e18cd78e1e5cf549570"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/build_manifest.json",
+          "bytes": 5658,
+          "compressed_bytes": 2085,
+          "crc32": "141b8414",
+          "crc_ok": true,
+          "sha256": "23b59dfb8fc139042b5a0aa81223d9cec9c5dd0974af23d09a03dc14a6b0b4fa"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/checksums.sha256",
+          "bytes": 3166,
+          "compressed_bytes": 1628,
+          "crc32": "42be797a",
+          "crc_ok": true,
+          "sha256": "0b11118b6a2791f1f68ad69d5568cb45bc58e4c02f9e4c381e9a8738146682ef"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/corpus_summary.json",
+          "bytes": 6631,
+          "compressed_bytes": 1486,
+          "crc32": "09d86f33",
+          "crc_ok": true,
+          "sha256": "a7217d994ad8403705fd063bf57204b643ccbf50737370a7ab5799a713f3b30b"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/cross_version_dedup.json",
+          "bytes": 254747,
+          "compressed_bytes": 29653,
+          "crc32": "2d71c6de",
+          "crc_ok": true,
+          "sha256": "160d6f8e9d79079c6a8927f61eb6ffa31c2cd4f9153289c7e7edfd19017b780e"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/data_integrity_verification.json",
+          "bytes": 5044,
+          "compressed_bytes": 1552,
+          "crc32": "b388b9dd",
+          "crc_ok": true,
+          "sha256": "eadf68d171aadab2d60b5ee34cd530111eb70f8a911cd1677cf0e1f76e92db93"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/distribution_by_language_domain.json",
+          "bytes": 2279,
+          "compressed_bytes": 550,
+          "crc32": "da61c4c0",
+          "crc_ok": true,
+          "sha256": "e1fe23ad25b7fa2d778ba5bdd6f9e166c88a91e1fccc2f53977a334c1be036dc"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/japanese_article_structure_audit_v031.json",
+          "bytes": 233340,
+          "compressed_bytes": 19411,
+          "crc32": "db8cce7c",
+          "crc_ok": true,
+          "sha256": "485bba0f77784b6163107cc0b0b7a4b2089cd35985fe6a1fee31b82663a212fb"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/package_pii_scan.json",
+          "bytes": 26652,
+          "compressed_bytes": 3769,
+          "crc32": "596085f7",
+          "crc_ok": true,
+          "sha256": "e8c78caec602a418e6415d9f90478c717d999f8157b4834745ad30a77d87ae43"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/pii_hits_redacted_audit.jsonl",
+          "bytes": 57139,
+          "compressed_bytes": 22284,
+          "crc32": "51f74a02",
+          "crc_ok": true,
+          "sha256": "3408eacf4051d63a171fed2d418c9525dbf7486dd123c125f77cd3f98ccdcf42"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/quality_report.md",
+          "bytes": 3168,
+          "compressed_bytes": 1904,
+          "crc32": "b64d8cce",
+          "crc_ok": true,
+          "sha256": "bb654fd5e77965e7c97b8cc56d72ea936b5a0712fa28da2b43fb4b9713b01696"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/schema_validation.json",
+          "bytes": 3043,
+          "compressed_bytes": 502,
+          "crc32": "fbc0b081",
+          "crc_ok": true,
+          "sha256": "e14ee4ee0a050896a40b6cb5d01b649cf38917fa19624cfd1e0bafb560912d66"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/text_derived_fields_recompute.json",
+          "bytes": 8625,
+          "compressed_bytes": 1615,
+          "crc32": "4a7b7be9",
+          "crc_ok": true,
+          "sha256": "d9fc180f68a7c8f5bb6f902e40d875a7f84d044e7ad8ec27ffd7d81bad54fa29"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/v031_compatibility.json",
+          "bytes": 1796,
+          "compressed_bytes": 811,
+          "crc32": "33230045",
+          "crc_ok": true,
+          "sha256": "8b630d084a870cc46194250b20493917fe25282c5bd03e07f534c1efb91c7851"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/reports/verification_report.md",
+          "bytes": 3168,
+          "compressed_bytes": 1904,
+          "crc32": "b64d8cce",
+          "crc_ok": true,
+          "sha256": "bb654fd5e77965e7c97b8cc56d72ea936b5a0712fa28da2b43fb4b9713b01696"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/schemas/corpus_record.schema.json",
+          "bytes": 2718,
+          "compressed_bytes": 654,
+          "crc32": "3d0df27f",
+          "crc_ok": true,
+          "sha256": "08fc6dfed85d22516f798a829cf49fd50669de53b4d9040a3058cdfebc1d4590"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/apply_v0423_patch.py",
+          "bytes": 13906,
+          "compressed_bytes": 4307,
+          "crc32": "e2cca682",
+          "crc_ok": true,
+          "sha256": "83c7b69009a39d4c9acd8600006403612a9a09c6ce9b9ac6ffa819adf25b9ec1"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/audit_japanese_article_structure.py",
+          "bytes": 16057,
+          "compressed_bytes": 6144,
+          "crc32": "4ecfcf66",
+          "crc_ok": true,
+          "sha256": "884460f247a915de77ad76a5bbb004f6dbd059532f2b1a0cd6928bf2c03c5b25"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/build_v0423.py",
+          "bytes": 40781,
+          "compressed_bytes": 11159,
+          "crc32": "e43697e2",
+          "crc_ok": true,
+          "sha256": "fa37b56f0e5d1189b93bddf499fe9439908eec3dd88c9f8abb2aa1955974a6b1"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/corpus_core.py",
+          "bytes": 26216,
+          "compressed_bytes": 8546,
+          "crc32": "cd468399",
+          "crc_ok": true,
+          "sha256": "2bb7f45d4ee9287dcc303ee12cd955f6739a5b8b97b5916f7f18e17f523625e1"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/package_pii_scan.py",
+          "bytes": 15858,
+          "compressed_bytes": 4428,
+          "crc32": "b49b0ff7",
+          "crc_ok": true,
+          "sha256": "a0d17604f8d4934e259a40e38b09bf321da74b7c1e18e572be4a251d9d684af9"
+        },
+        {
+          "name": "HSSM_Corpus_Expansion_v0.4.2.3_reviewed/scripts/validate_corpus.py",
+          "bytes": 4168,
+          "compressed_bytes": 1600,
+          "crc32": "6384b100",
+          "crc_ok": true,
+          "sha256": "e93fa1aea44178d7abb8b7d0007bb06b4c13bf0a067cd5b69c6afd73537bded6"
+        }
+      ]
+    },
+    "overlay_zip": {
+      "path": "/workspace/HSSM_Corpus_Expansion_v0.4.2.3_audit_fix_overlay.zip",
+      "bytes": 141099,
+      "sha256": "0c499fb353384079006544957a220231efe9bc7a91b5fea0b79ac81a6c0fbe20",
+      "member_count": 26,
+      "crc_all_ok": true,
+      "members": [
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/OVERLAY_SHA256SUMS.txt",
+          "bytes": 2433,
+          "compressed_bytes": 1294,
+          "crc32": "4aec7bfe",
+          "crc_ok": true,
+          "sha256": "23f759ee6f353552df77bacbefdef138d5997ef43f6c9a9fdade636a20c996ed"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/README.md",
+          "bytes": 1103,
+          "compressed_bytes": 802,
+          "crc32": "eef342fd",
+          "crc_ok": true,
+          "sha256": "cd579410695f963630d97ad3f963734a251c372ddd76847473047250ca82b7e2"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/README_APPLY.zh-CN.md",
+          "bytes": 494,
+          "compressed_bytes": 377,
+          "crc32": "140f101d",
+          "crc_ok": true,
+          "sha256": "05c94bfead17efef27574746c8eda9a867cb2503b31bfc83590a24d06e72309c"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/apply_v0423_patch.py",
+          "bytes": 13906,
+          "compressed_bytes": 4307,
+          "crc32": "e2cca682",
+          "crc_ok": true,
+          "sha256": "83c7b69009a39d4c9acd8600006403612a9a09c6ce9b9ac6ffa819adf25b9ec1"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/baseline_manifest_v042_2.json",
+          "bytes": 1736,
+          "compressed_bytes": 868,
+          "crc32": "75315ea9",
+          "crc_ok": true,
+          "sha256": "13277455e491743bfaaf47937cddacdab20e3db43f583f9ab6aa560faec8721f"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/data/registry/source_registry_addition.json",
+          "bytes": 13457,
+          "compressed_bytes": 3151,
+          "crc32": "881aaa0c",
+          "crc_ok": true,
+          "sha256": "b44da70b52528ace0c0ac72724b573f20909c803f36b8e18cd78e1e5cf549570"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/build_manifest.json",
+          "bytes": 5658,
+          "compressed_bytes": 2085,
+          "crc32": "141b8414",
+          "crc_ok": true,
+          "sha256": "23b59dfb8fc139042b5a0aa81223d9cec9c5dd0974af23d09a03dc14a6b0b4fa"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/checksums.sha256",
+          "bytes": 3166,
+          "compressed_bytes": 1628,
+          "crc32": "42be797a",
+          "crc_ok": true,
+          "sha256": "0b11118b6a2791f1f68ad69d5568cb45bc58e4c02f9e4c381e9a8738146682ef"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/corpus_summary.json",
+          "bytes": 6631,
+          "compressed_bytes": 1486,
+          "crc32": "09d86f33",
+          "crc_ok": true,
+          "sha256": "a7217d994ad8403705fd063bf57204b643ccbf50737370a7ab5799a713f3b30b"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/cross_version_dedup.json",
+          "bytes": 254747,
+          "compressed_bytes": 29653,
+          "crc32": "2d71c6de",
+          "crc_ok": true,
+          "sha256": "160d6f8e9d79079c6a8927f61eb6ffa31c2cd4f9153289c7e7edfd19017b780e"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/data_integrity_verification.json",
+          "bytes": 5044,
+          "compressed_bytes": 1552,
+          "crc32": "b388b9dd",
+          "crc_ok": true,
+          "sha256": "eadf68d171aadab2d60b5ee34cd530111eb70f8a911cd1677cf0e1f76e92db93"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/distribution_by_language_domain.json",
+          "bytes": 2279,
+          "compressed_bytes": 550,
+          "crc32": "da61c4c0",
+          "crc_ok": true,
+          "sha256": "e1fe23ad25b7fa2d778ba5bdd6f9e166c88a91e1fccc2f53977a334c1be036dc"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/japanese_article_structure_audit_v031.json",
+          "bytes": 233340,
+          "compressed_bytes": 19411,
+          "crc32": "db8cce7c",
+          "crc_ok": true,
+          "sha256": "485bba0f77784b6163107cc0b0b7a4b2089cd35985fe6a1fee31b82663a212fb"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/package_pii_scan.json",
+          "bytes": 26652,
+          "compressed_bytes": 3769,
+          "crc32": "596085f7",
+          "crc_ok": true,
+          "sha256": "e8c78caec602a418e6415d9f90478c717d999f8157b4834745ad30a77d87ae43"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/pii_hits_redacted_audit.jsonl",
+          "bytes": 57139,
+          "compressed_bytes": 22284,
+          "crc32": "51f74a02",
+          "crc_ok": true,
+          "sha256": "3408eacf4051d63a171fed2d418c9525dbf7486dd123c125f77cd3f98ccdcf42"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/quality_report.md",
+          "bytes": 3168,
+          "compressed_bytes": 1904,
+          "crc32": "b64d8cce",
+          "crc_ok": true,
+          "sha256": "bb654fd5e77965e7c97b8cc56d72ea936b5a0712fa28da2b43fb4b9713b01696"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/schema_validation.json",
+          "bytes": 3043,
+          "compressed_bytes": 502,
+          "crc32": "fbc0b081",
+          "crc_ok": true,
+          "sha256": "e14ee4ee0a050896a40b6cb5d01b649cf38917fa19624cfd1e0bafb560912d66"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/text_derived_fields_recompute.json",
+          "bytes": 8625,
+          "compressed_bytes": 1615,
+          "crc32": "4a7b7be9",
+          "crc_ok": true,
+          "sha256": "d9fc180f68a7c8f5bb6f902e40d875a7f84d044e7ad8ec27ffd7d81bad54fa29"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/v031_compatibility.json",
+          "bytes": 1796,
+          "compressed_bytes": 811,
+          "crc32": "33230045",
+          "crc_ok": true,
+          "sha256": "8b630d084a870cc46194250b20493917fe25282c5bd03e07f534c1efb91c7851"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/reports/verification_report.md",
+          "bytes": 3168,
+          "compressed_bytes": 1904,
+          "crc32": "b64d8cce",
+          "crc_ok": true,
+          "sha256": "bb654fd5e77965e7c97b8cc56d72ea936b5a0712fa28da2b43fb4b9713b01696"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/scripts/apply_v0423_patch.py",
+          "bytes": 13906,
+          "compressed_bytes": 4307,
+          "crc32": "e2cca682",
+          "crc_ok": true,
+          "sha256": "83c7b69009a39d4c9acd8600006403612a9a09c6ce9b9ac6ffa819adf25b9ec1"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/scripts/audit_japanese_article_structure.py",
+          "bytes": 16057,
+          "compressed_bytes": 6144,
+          "crc32": "4ecfcf66",
+          "crc_ok": true,
+          "sha256": "884460f247a915de77ad76a5bbb004f6dbd059532f2b1a0cd6928bf2c03c5b25"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/scripts/build_v0423.py",
+          "bytes": 40781,
+          "compressed_bytes": 11159,
+          "crc32": "e43697e2",
+          "crc_ok": true,
+          "sha256": "fa37b56f0e5d1189b93bddf499fe9439908eec3dd88c9f8abb2aa1955974a6b1"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/scripts/corpus_core.py",
+          "bytes": 26216,
+          "compressed_bytes": 8546,
+          "crc32": "cd468399",
+          "crc_ok": true,
+          "sha256": "2bb7f45d4ee9287dcc303ee12cd955f6739a5b8b97b5916f7f18e17f523625e1"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/scripts/package_pii_scan.py",
+          "bytes": 15858,
+          "compressed_bytes": 4428,
+          "crc32": "b49b0ff7",
+          "crc_ok": true,
+          "sha256": "a0d17604f8d4934e259a40e38b09bf321da74b7c1e18e572be4a251d9d684af9"
+        },
+        {
+          "name": "v0.4.2.3_audit_fix_overlay/scripts/validate_corpus.py",
+          "bytes": 4168,
+          "compressed_bytes": 1600,
+          "crc32": "6384b100",
+          "crc_ok": true,
+          "sha256": "e93fa1aea44178d7abb8b7d0007bb06b4c13bf0a067cd5b69c6afd73537bded6"
+        }
+      ]
+    }
+  },
+  "independent_data_verification": {
+    "zips": {
+      "full_crc_ok": true,
+      "overlay_crc_ok": true,
+      "internal_checksums_exact_match": true
+    },
+    "data_integrity": {
+      "fixed_targets_expected": {
+        "records": 1640,
+        "total_characters": 75061916,
+        "tier_A": 382,
+        "tier_C": 1258,
+        "deleted_exact_duplicates": 3,
+        "restored_records": 68,
+        "metadata_updates": 1572,
+        "auto_approved": 0
+      },
+      "fixed_targets_observed": {
+        "records": 1640,
+        "total_characters": 75061916,
+        "tier_A": 382,
+        "tier_C": 1258,
+        "auto_approved": 0,
+        "metadata_updates": 1572,
+        "deleted_exact_duplicates": 3,
+        "restored_records": 68
+      },
+      "fixed_targets_match": true,
+      "unique_ids": true,
+      "all_split_null": true,
+      "all_quarantine_unapproved": true,
+      "all_training_not_approved": true,
+      "deleted_ids_absent": true,
+      "restored_ids_present": true,
+      "text_hash_mismatches": 0,
+      "derived_field_mismatches": [],
+      "derived_field_mismatch_count": 0,
+      "no_data_raw_in_members": true,
+      "no_data_raw_in_extracted_tree": true,
+      "text_hash_identical_to_v0422": true,
+      "restored_text_identical_to_v0422": true
+    },
+    "schema_validation": {
+      "records_checked": 1640,
+      "error_count": 0,
+      "errors_sample": [],
+      "status": "passed"
+    },
+    "five_historical_pii_records": {
+      "ok": true,
+      "records": [
+        {
+          "id": "gutenberg_2383",
+          "text_identical_to_v0422": true,
+          "text_sha256_matches_v0422": true,
+          "cleaned_text_sha256_matches_text": true,
+          "independent_post_redaction_scan_hits": 0,
+          "pii_finding_count": 0,
+          "pii_finding_types": [],
+          "tier": "C",
+          "manual_review_hold": true,
+          "pii_redacted_in_quarantine": true
+        },
+        {
+          "id": "gutenberg_7040",
+          "text_identical_to_v0422": true,
+          "text_sha256_matches_v0422": true,
+          "cleaned_text_sha256_matches_text": true,
+          "independent_post_redaction_scan_hits": 0,
+          "pii_finding_count": 0,
+          "pii_finding_types": [],
+          "tier": "C",
+          "manual_review_hold": true,
+          "pii_redacted_in_quarantine": true
+        },
+        {
+          "id": "react_en_docs_4d2539b6c402",
+          "text_identical_to_v0422": true,
+          "text_sha256_matches_v0422": true,
+          "cleaned_text_sha256_matches_text": true,
+          "independent_post_redaction_scan_hits": 0,
+          "pii_finding_count": 0,
+          "pii_finding_types": [],
+          "tier": "C",
+          "manual_review_hold": true,
+          "pii_redacted_in_quarantine": true
+        },
+        {
+          "id": "vue_ja_docs_64eb30be0a2c",
+          "text_identical_to_v0422": true,
+          "text_sha256_matches_v0422": true,
+          "cleaned_text_sha256_matches_text": true,
+          "independent_post_redaction_scan_hits": 0,
+          "pii_finding_count": 0,
+          "pii_finding_types": [],
+          "tier": "C",
+          "manual_review_hold": true,
+          "pii_redacted_in_quarantine": true
+        },
+        {
+          "id": "vue_zh_docs_64eb30be0a2c",
+          "text_identical_to_v0422": true,
+          "text_sha256_matches_v0422": true,
+          "cleaned_text_sha256_matches_text": true,
+          "independent_post_redaction_scan_hits": 0,
+          "pii_finding_count": 0,
+          "pii_finding_types": [],
+          "tier": "C",
+          "manual_review_hold": true,
+          "pii_redacted_in_quarantine": true
+        }
+      ]
+    },
+    "independent_pii_scan": {
+      "status": "passed",
+      "files_discovered": 31,
+      "text_files_scanned": 31,
+      "binary_files_count": 0,
+      "unreviewed_binary_files_count": 0,
+      "parse_error_count": 0,
+      "raw_heuristic_hit_count": 22,
+      "raw_hits_by_type": {
+        "luhn_card_number": 11,
+        "mobile_phone": 11
+      },
+      "hash_field_filtered_hit_count": 22,
+      "hash_field_filtered_by_type": {
+        "luhn_card_number": 11,
+        "mobile_phone": 11
+      },
+      "unresolved_pii_hit_count": 0,
+      "unresolved_hits": []
+    }
+  },
+  "positive_tests": {
+    "scanner_self_tests": {
+      "return_code": 0,
+      "output": ".................                                                        [100%]\n17 passed in 0.16s",
+      "passed": true
+    }
+  },
+  "negative_tests_applier": [
+    {
+      "test": "wrong_baseline",
+      "return_code": 1,
+      "expected_error_substring": "file set mismatch",
+      "error_message": "ERROR: baseline quarantine file set mismatch",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "tampered_baseline_jsonl",
+      "return_code": 1,
+      "expected_error_substring": "file hash mismatch",
+      "error_message": "ERROR: baseline file hash mismatch: data/quarantine/technical_docs/vue_docs_zh.jsonl",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "duplicate_ids",
+      "return_code": 1,
+      "expected_error_substring": "duplicate record IDs",
+      "error_message": "ERROR: baseline contains duplicate record IDs: ['vue_zh_docs_001565dbbd9e']",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "overlay_modified_without_checksum_update",
+      "return_code": 1,
+      "expected_error_substring": "hash mismatch",
+      "error_message": "ERROR: overlay integrity: hash mismatch: reports/verification_report.md",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "overlay_unregistered_file",
+      "return_code": 1,
+      "expected_error_substring": "unregistered files present",
+      "error_message": "ERROR: overlay integrity: unregistered files present: ['unregistered_extra.txt']",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "overlay_missing_listed_file",
+      "return_code": 1,
+      "expected_error_substring": "missing listed files",
+      "error_message": "ERROR: overlay integrity: missing listed files: ['README.md']",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "existing_output_dir",
+      "return_code": 1,
+      "expected_error_substring": "already exists",
+      "error_message": "ERROR: output directory already exists: /tmp/ind_accept_v0423_gue5mib2/neg_applier_existing_out_out",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": false,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "atomic_publish_failure",
+      "return_code": 1,
+      "expected_error_substring": "simulated atomic publish failure",
+      "error_message": "ERROR: unexpected failure, baseline untouched: RuntimeError: simulated atomic publish failure (test-only failpoint)",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    }
+  ],
+  "negative_tests_build": [
+    {
+      "test": "tampered_baseline_jsonl",
+      "return_code": 1,
+      "errors": [
+        "json_parse_error"
+      ],
+      "expected_error_substrings": [
+        "json_parse_error"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "modified_text_hash",
+      "return_code": 1,
+      "errors": [
+        "schema_validation_failed",
+        "text_sha256_mismatch"
+      ],
+      "expected_error_substrings": [
+        "text_sha256_mismatch"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "duplicate_id",
+      "return_code": 1,
+      "errors": [
+        "duplicate_record_ids",
+        "schema_validation_failed"
+      ],
+      "expected_error_substrings": [
+        "duplicate_record_ids"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "deleted_record",
+      "return_code": 1,
+      "errors": [
+        "record_count_mismatch",
+        "tier_C_mismatch",
+        "total_characters_mismatch"
+      ],
+      "expected_error_substrings": [
+        "record_count_mismatch"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "modified_derived_field",
+      "return_code": 1,
+      "errors": [
+        "derived_field_mismatch",
+        "total_characters_mismatch"
+      ],
+      "expected_error_substrings": [
+        "derived_field_mismatch"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "fake_email_in_body",
+      "return_code": 1,
+      "errors": [
+        "pii_scan_status_failed",
+        "schema_validation_failed",
+        "text_sha256_mismatch",
+        "unresolved_pii_hits"
+      ],
+      "expected_error_substrings": [
+        "unresolved_pii_hits"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "hex_form_mobile_in_body",
+      "return_code": 1,
+      "errors": [
+        "pii_scan_status_failed",
+        "schema_validation_failed",
+        "text_sha256_mismatch",
+        "unresolved_pii_hits"
+      ],
+      "expected_error_substrings": [
+        "unresolved_pii_hits"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "unreviewed_binary_file",
+      "return_code": 1,
+      "errors": [
+        "binary_files_present",
+        "pii_scan_status_incomplete",
+        "unreviewed_binary_files"
+      ],
+      "expected_error_substrings": [
+        "unreviewed_binary_files"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "data_raw_created",
+      "return_code": 1,
+      "errors": [
+        "data_raw_present"
+      ],
+      "expected_error_substrings": [
+        "data_raw_present"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "record_marked_approved",
+      "return_code": 1,
+      "errors": [
+        "training_approval_present"
+      ],
+      "expected_error_substrings": [
+        "training_approval_present"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "split_modified",
+      "return_code": 1,
+      "errors": [
+        "schema_validation_failed",
+        "split_not_null"
+      ],
+      "expected_error_substrings": [
+        "split_not_null"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    }
+  ],
+  "failures": [],
+  "final_status": "PASS",
+  "fail_closed_tests": {
+    "applier_total": 8,
+    "applier_passed": 8,
+    "build_total": 11,
+    "build_passed": 11
+  }
+}

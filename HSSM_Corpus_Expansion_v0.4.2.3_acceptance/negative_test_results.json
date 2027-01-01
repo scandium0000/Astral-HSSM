@@ -1,0 +1,286 @@
+{
+  "generated_at_utc": "2027-01-01T01:30:35.609321+00:00",
+  "applier_negative_tests": [
+    {
+      "test": "wrong_baseline",
+      "return_code": 1,
+      "expected_error_substring": "file set mismatch",
+      "error_message": "ERROR: baseline quarantine file set mismatch",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "tampered_baseline_jsonl",
+      "return_code": 1,
+      "expected_error_substring": "file hash mismatch",
+      "error_message": "ERROR: baseline file hash mismatch: data/quarantine/technical_docs/vue_docs_zh.jsonl",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "duplicate_ids",
+      "return_code": 1,
+      "expected_error_substring": "duplicate record IDs",
+      "error_message": "ERROR: baseline contains duplicate record IDs: ['vue_zh_docs_001565dbbd9e']",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "overlay_modified_without_checksum_update",
+      "return_code": 1,
+      "expected_error_substring": "hash mismatch",
+      "error_message": "ERROR: overlay integrity: hash mismatch: reports/verification_report.md",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "overlay_unregistered_file",
+      "return_code": 1,
+      "expected_error_substring": "unregistered files present",
+      "error_message": "ERROR: overlay integrity: unregistered files present: ['unregistered_extra.txt']",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "overlay_missing_listed_file",
+      "return_code": 1,
+      "expected_error_substring": "missing listed files",
+      "error_message": "ERROR: overlay integrity: missing listed files: ['README.md']",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "existing_output_dir",
+      "return_code": 1,
+      "expected_error_substring": "already exists",
+      "error_message": "ERROR: output directory already exists: /tmp/ind_accept_v0423_gue5mib2/neg_applier_existing_out_out",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": false,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "atomic_publish_failure",
+      "return_code": 1,
+      "expected_error_substring": "simulated atomic publish failure",
+      "error_message": "ERROR: unexpected failure, baseline untouched: RuntimeError: simulated atomic publish failure (test-only failpoint)",
+      "rejected": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    }
+  ],
+  "build_negative_tests": [
+    {
+      "test": "tampered_baseline_jsonl",
+      "return_code": 1,
+      "errors": [
+        "json_parse_error"
+      ],
+      "expected_error_substrings": [
+        "json_parse_error"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "modified_text_hash",
+      "return_code": 1,
+      "errors": [
+        "schema_validation_failed",
+        "text_sha256_mismatch"
+      ],
+      "expected_error_substrings": [
+        "text_sha256_mismatch"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "duplicate_id",
+      "return_code": 1,
+      "errors": [
+        "duplicate_record_ids",
+        "schema_validation_failed"
+      ],
+      "expected_error_substrings": [
+        "duplicate_record_ids"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "deleted_record",
+      "return_code": 1,
+      "errors": [
+        "record_count_mismatch",
+        "tier_C_mismatch",
+        "total_characters_mismatch"
+      ],
+      "expected_error_substrings": [
+        "record_count_mismatch"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "modified_derived_field",
+      "return_code": 1,
+      "errors": [
+        "derived_field_mismatch",
+        "total_characters_mismatch"
+      ],
+      "expected_error_substrings": [
+        "derived_field_mismatch"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "fake_email_in_body",
+      "return_code": 1,
+      "errors": [
+        "pii_scan_status_failed",
+        "schema_validation_failed",
+        "text_sha256_mismatch",
+        "unresolved_pii_hits"
+      ],
+      "expected_error_substrings": [
+        "unresolved_pii_hits"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "hex_form_mobile_in_body",
+      "return_code": 1,
+      "errors": [
+        "pii_scan_status_failed",
+        "schema_validation_failed",
+        "text_sha256_mismatch",
+        "unresolved_pii_hits"
+      ],
+      "expected_error_substrings": [
+        "unresolved_pii_hits"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "unreviewed_binary_file",
+      "return_code": 1,
+      "errors": [
+        "binary_files_present",
+        "pii_scan_status_incomplete",
+        "unreviewed_binary_files"
+      ],
+      "expected_error_substrings": [
+        "unreviewed_binary_files"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "data_raw_created",
+      "return_code": 1,
+      "errors": [
+        "data_raw_present"
+      ],
+      "expected_error_substrings": [
+        "data_raw_present"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "record_marked_approved",
+      "return_code": 1,
+      "errors": [
+        "training_approval_present"
+      ],
+      "expected_error_substrings": [
+        "training_approval_present"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    },
+    {
+      "test": "split_modified",
+      "return_code": 1,
+      "errors": [
+        "schema_validation_failed",
+        "split_not_null"
+      ],
+      "expected_error_substrings": [
+        "split_not_null"
+      ],
+      "expected_error_present": true,
+      "baseline_unchanged": true,
+      "output_absent": true,
+      "deliverables_absent": true,
+      "temp_dirs_cleaned": true,
+      "ok": true
+    }
+  ],
+  "all_passed": true
+}
