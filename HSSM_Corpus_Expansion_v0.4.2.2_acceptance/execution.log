@@ -1,0 +1,69 @@
+== BUILD LOG (build_v0422.py) ==
+{
+  "v0422_records": 1640,
+  "v0422_chars": 75061916,
+  "tiers": {
+    "A": 382,
+    "C": 1258
+  },
+  "fixed_targets_match": {
+    "records": true,
+    "total_characters": true,
+    "tier_A": true,
+    "tier_C": true,
+    "deleted_exact_duplicates": true,
+    "restored_records": true,
+    "metadata_updates": true,
+    "auto_approved": true
+  },
+  "schema": "passed",
+  "derived_mismatches": 0,
+  "five_pii_ok": true,
+  "package_scan": {
+    "status": "passed",
+    "files_discovered": 30,
+    "text_files_scanned": 30,
+    "binary_files_count": 0,
+    "raw_heuristic_hit_count": 22,
+    "hex_token_filtered_hit_count": 22,
+    "unresolved_pii_hit_count": 0
+  },
+  "full_zip_bytes": 57253462,
+  "full_zip_sha256": "21a22f0377b09cdc87f16509e6dee386512aeb67adda4ac7d9dc7639838919d4",
+  "overlay_zip_bytes": 136002,
+  "overlay_zip_sha256": "7e8b1b9d4c2a3ca8aabf2837ad0b85ffa7915400ab10bf60e67142d65f3a06a3"
+}
+
+== ACCEPTANCE EXECUTION LOG ==
+[2027-01-01T00:27:58.264647+00:00] == independent acceptance start ==
+[2027-01-01T00:27:59.084184+00:00] full zip bytes=57253462 sha256=21a22f0377b09cdc87f16509e6dee386512aeb67adda4ac7d9dc7639838919d4 members=31
+[2027-01-01T00:27:59.084410+00:00] overlay zip bytes=136002 sha256=7e8b1b9d4c2a3ca8aabf2837ad0b85ffa7915400ab10bf60e67142d65f3a06a3 members=26
+[2027-01-01T00:28:28.416062+00:00] data integrity: fixed_ok=True unique_ids=True derived_mismatches=0
+[2027-01-01T00:28:30.099352+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/full_extract/HSSM_Corpus_Expansion_v0.4.2.2_reviewed/scripts/validate_corpus.py --input /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/full_extract/HSSM_Corpus_Expansion_v0.4.2.2_reviewed/data/quarantine --output /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/schema_validation.json -> rc=0
+[2027-01-01T00:28:30.099428+00:00] stdout: {"status": "passed", "records": 1640, "errors": 0, "warnings": 0}
+[2027-01-01T00:28:30.099613+00:00] schema validation: status=passed records=1640 errors=0
+[2027-01-01T00:28:30.532042+00:00] five historical PII records ok=True; braintree records=2 flagged=False
+[2027-01-01T00:28:41.154579+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/full_extract/HSSM_Corpus_Expansion_v0.4.2.2_reviewed/scripts/package_pii_scan.py --root /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/full_extract/HSSM_Corpus_Expansion_v0.4.2.2_reviewed --output /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/independent_scan.json -> rc=0
+[2027-01-01T00:28:41.154645+00:00] stdout: {"status": "passed", "files_discovered": 31, "text_files_scanned": 31, "binary_files": 0, "raw_heuristic_hit_count": 22, "hex_token_filtered_hit_count": 22, "unresolved_pii_hit_count": 0}
+[2027-01-01T00:28:41.155603+00:00] full package scan: files=31/31 raw=22 filtered=22 unresolved=0
+[2027-01-01T00:28:41.934384+00:00] script cleanup: pattern_hits=0 legacy_absent=True scripts=['apply_v0422_patch.py', 'audit_japanese_article_structure.py', 'build_v0422.py', 'corpus_core.py', 'package_pii_scan.py', 'validate_corpus.py']
+[2027-01-01T00:28:42.207505+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 -m pytest -q /workspace/independent_pii_scanner_tests.py -> rc=0
+[2027-01-01T00:28:42.207572+00:00] stdout: .......                                                                  [100%] | 7 passed in 0.10s
+[2027-01-01T00:28:42.364242+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/hssm-inspect/patch031/HSSM_Corpus_Seed_v0.3/scripts/audit_japanese_article_structure.py --input-dir /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/ja_audit_in --output-dir /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/ja_audit_out -> rc=0
+[2027-01-01T00:28:42.364304+00:00] stdout: { |   "audit_version": "0.3.1", |   "input_files": [ |     "wikipedia_ja_audit.jsonl" |   ], |   "documents_audited": 300, |   "ending_class_counts": { |     "likely_fragment_ending": 1, |     "list_or_label_ending": 102, |     "punctuated": 158, |     "unpunctuated_manual_review": 39 |   }, |   "documents_with_reference_or_navigation_section_split": 291, |   "documents_with_possible_seo_patterns": 8, |   "documents_with_export_or_site_boilerplate": 0, |   "possible_cross_document_title_boundary_documents": 0, |   "documents_missing_source_url": 0, |   "possible_mid_clause_endings": 1, |   "derived_body_review_records": 300, |   "derived_tail_review_records": 291, |   "derived_review_files": [ |     "japanese_structure_review_only/japanese_body_only_REVIEW_ONLY.jsonl", |     "japanese_structure_review_only/japanese_reference_navigation_REVIEW_ONLY.jsonl" |   ], |   "manual_review_required": true, |   "source_candidate_data_modified": false, |   "training_promotion": false, |   "derived_review_files_written": true, |   "limitations": [ |     "Japanese sentence-ending punctuation is assessed on the article body after conservative reference/navigation section splitting.", |     "An ending without 。！？.!? is not automatically classified as truncation; list-like and unpunctuated endings remain separate review classes.", |     "The two derived JSONL files are review-only derivatives of already-redacted audit copies; they are not training inputs and retain C/unapproved status.", |     "When no recognized tail heading exists, the full text remains
+[2027-01-01T00:28:42.522890+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 -m pytest -q /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/hssm-inspect/patch031/HSSM_Corpus_Seed_v0.3/tests/test_japanese_article_structure.py -> rc=0
+[2027-01-01T00:28:42.522950+00:00] stdout: ........                                                                 [100%] | 8 passed in 0.01s
+[2027-01-01T00:28:55.968348+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/overlay_extract/v0.4.2.2_audit_fix_overlay/apply_v0422_patch.py /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/overlay_positive_extract/HSSM_Corpus_Expansion_v0.4.2.1_reviewed /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/overlay_positive_out -> rc=0
+[2027-01-01T00:28:55.968413+00:00] stdout: {"baseline": "HSSM_Corpus_Expansion_v0.4.2.1_reviewed", "output": "overlay_positive_out", "records": 1640, "schema_status": "passed", "pii_scan_status": "passed", "pii_unresolved_hits": 0}
+[2027-01-01T00:28:56.245180+00:00] overlay positive: ok=True baseline_unchanged=True
+[2027-01-01T00:28:56.275669+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/overlay_extract/v0.4.2.2_audit_fix_overlay/apply_v0422_patch.py /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/wrong_baseline /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/out_wrong_baseline -> rc=1
+[2027-01-01T00:28:56.275715+00:00] stderr: ERROR: baseline quarantine file set mismatch: extra=[] missing=['data/quarantine/encyclopedia_sample/wikipedia_sample_zh_ja_en.jsonl', 'data/quarantine/public_domain_literature/aozora_bunko_public_domain.jsonl', 'data/quarantine/public_domain_literature/gutenberg_curated_classics.jsonl', 'data/quarantine/technical_docs/react_docs_en.jsonl', 'data/quarantine/technical_docs/react_docs_ja.jsonl', 'data/quarantine/technical_docs/react_docs_zh.jsonl', 'data/quarantine/technical_docs/vue_docs_ja.jsonl', 'data/quarantine/technical_docs/vue_docs_zh.jsonl']
+[2027-01-01T00:28:56.440681+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/overlay_extract/v0.4.2.2_audit_fix_overlay/apply_v0422_patch.py /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/tampered_baseline /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/out_tampered -> rc=1
+[2027-01-01T00:28:56.440748+00:00] stderr: ERROR: baseline file hash mismatch: data/quarantine/public_domain_literature/gutenberg_curated_classics.jsonl
+[2027-01-01T00:28:58.048355+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/overlay_dup_check/apply_v0422_patch.py /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/dup_baseline /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/out_dup -> rc=1
+[2027-01-01T00:28:58.048432+00:00] stderr: ERROR: baseline contains duplicate record IDs: ['gutenberg_1080']
+[2027-01-01T00:28:58.078665+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/overlay_extract/v0.4.2.2_audit_fix_overlay/apply_v0422_patch.py /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/overlay_positive_extract/HSSM_Corpus_Expansion_v0.4.2.1_reviewed /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/existing_output -> rc=1
+[2027-01-01T00:28:58.078712+00:00] stderr: ERROR: output directory already exists: /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/existing_output
+[2027-01-01T00:29:00.662444+00:00] $ /root/.pyenv/versions/3.11.1/bin/python3 /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/overlay_count_check/apply_v0422_patch.py /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/count_baseline /root/.codebuddy/artifact/2f8a7d30-9c21-4f0b-1d8d-743468c8d000/corpus-build/verify/v0422_acceptance/out_count -> rc=1
+[2027-01-01T00:29:00.662528+00:00] stderr: ERROR: baseline record count mismatch: 1639 != 1640
+[2027-01-01T00:29:00.662691+00:00] overlay tests all ok=True
