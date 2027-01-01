@@ -1,0 +1,35 @@
+name: Corpus Acquisition Offline Checks
+
+# Manual, offline-only validation for the corpus acquisition pilot.
+# This workflow MUST NOT perform live crawling, dataset downloads, PII/quality
+# approvals, or any model training. It runs compile checks and offline unit
+# tests against the real Seed v0.3 validator only.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install validator dependency
+        run: python -m pip install --quiet jsonschema
+      - name: Compile checks
+        run: python -m compileall -q scripts tests
+      - name: Offline unit tests
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: python -m unittest discover -s tests -v
+      - name: Quarantine invariant grep (no approval switches in acquisition code)
+        run: |
+          if grep -rniE "approve[_-]?(all|records)|--approve" scripts/corpus_acquisition/; then
+            echo "::error::Forbidden approval switch found in acquisition code"; exit 1
+          fi
+          echo "No approval switches found."

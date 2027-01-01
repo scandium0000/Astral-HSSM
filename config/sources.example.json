@@ -1,0 +1,51 @@
+{
+  "batch_id": "astral-v0.5.0-pilot-001",
+  "global": {
+    "user_agent": "AstralCorpusBot/0.1 (+https://github.com/scandium0000/Astral-HSSM)",
+    "robots_token": "AstralCorpusBot",
+    "timeout_seconds": 20,
+    "max_response_bytes": 2000000,
+    "min_delay_seconds": 5,
+    "max_pages_per_source": 100,
+    "max_depth": 2,
+    "max_links_per_page": 200,
+    "min_text_chars": 300
+  },
+  "sources": [
+    {
+      "source_id": "mdn_web_docs",
+      "enabled": false,
+      "source_type": "technical_documentation",
+      "allowed_domains": ["developer.mozilla.org"],
+      "seed_urls": ["https://developer.mozilla.org/en-US/docs/Web/JavaScript"],
+      "sitemap_urls": [],
+      "source_version": "live-site; pin a revision for reproducible future collection",
+      "license_label": "CC-BY-SA-2.5-or-later (verify per content and page)",
+      "rights_basis": "licensed",
+      "license_or_rights_note": "Candidate entry only. Confirm current page-level license, attribution requirements, and applicable terms before enabling.",
+      "evidence_url": "https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license",
+      "collection_status": "review_required",
+      "training_stage_candidates": ["Base", "SFT"],
+      "max_pages": 50,
+      "max_depth": 2,
+      "min_text_chars": 300
+    }
+  ],
+  "artifacts": [
+    {
+      "source_id": "example_fixed_dataset_artifact",
+      "enabled": false,
+      "url": "https://example.org/dataset-v1.jsonl",
+      "allowed_domains": ["example.org"],
+      "filename": "dataset-v1.jsonl",
+      "source_version": "v1-fixed-release-or-commit",
+      "expected_sha256": null,
+      "max_bytes": 1000000000,
+      "license_label": "REPLACE_WITH_VERIFIED_LICENSE",
+      "rights_basis": "licensed",
+      "license_or_rights_note": "Replace with the actual dataset and upstream-work rights analysis.",
+      "evidence_url": "https://example.org/LICENSE",
+      "collection_status": "review_required"
+    }
+  ]
+}

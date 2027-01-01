@@ -1,0 +1,11 @@
+# Astral-HSSM corpus acquisition pilot ignore rules (merged from payload v0.1)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+sources.local.json
+incoming/
+data/cache/
+data/quarantine/
+reports/
+*.sqlite3
