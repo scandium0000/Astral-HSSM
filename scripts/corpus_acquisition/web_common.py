@@ -41,11 +41,20 @@ def sha256_text(text: str) -> str:
     return sha256_bytes(text.encode("utf-8"))
 
 
-def safe_url(url: str, allowed_hosts: set[str]) -> str | None:
-    """Normalize URL and reject off-list, local, reserved or credentialed targets."""
+def safe_url(url: str, allowed_hosts: set[str], allowed_ports: set[int] | None = None) -> str | None:
+    """Normalize URL and reject off-list, local, reserved, credentialed or insecure targets.
+
+    HTTPS-only: http:// seeds, redirects and final URLs are always rejected.
+    Ports: only the default HTTPS port (443) and explicitly allowed ports pass.
+    """
     try:
         p = urllib.parse.urlsplit(url.strip())
-        if p.scheme.lower() not in {"https", "http"} or not p.hostname or p.username or p.password:
+        if p.scheme.lower() != "https" or not p.hostname or p.username or p.password:
+            return None
+        port = p.port
+        if port is None:
+            port = 443
+        if port not in (allowed_ports or {443}):
             return None
         host = p.hostname.lower().rstrip(".")
         if not any(host == h or host.endswith("." + h) for h in allowed_hosts):

@@ -46,6 +46,7 @@ from corpus_core import scan_pii, sha256_text  # noqa: E402
 ORIGIN_TYPE_MAP: dict[str, str] = {
     "web_document": "third_party_published_text",
     "user_uploaded_math_or_educational_document": "human_authored",
+    "published_dataset_sample": "third_party_published_text",
 }
 
 PASSTHROUGH_KEYS = (
@@ -70,6 +71,18 @@ PASSTHROUGH_KEYS = (
     "segmentation_status",
     "embedded_images_present",
     "media_extraction_status",
+    # v0.1.1 provenance additions (schema allows additionalProperties; enums unchanged)
+    "rights_note",
+    "source_split",
+    "attribution_note",
+    "sharealike_note",
+    "source_line_index",
+    "original_question",
+    "original_answer",
+    "original_instruction",
+    "original_context",
+    "original_response",
+    "language_detected",
 )
 
 

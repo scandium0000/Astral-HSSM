@@ -32,6 +32,8 @@ def validate_url(url: str, hosts: set[str]) -> str:
     host = (p.hostname or "").lower().rstrip(".")
     if p.scheme.lower() != "https" or not host or p.username or p.password:
         raise ValueError("Only credential-free HTTPS URLs are accepted")
+    if (p.port or 443) != 443:
+        raise ValueError("Only the default HTTPS port 443 is accepted")
     if not any(host == h or host.endswith("." + h) for h in hosts):
         raise ValueError(f"Host is not allowlisted: {host}")
     if not resolve_public(host):

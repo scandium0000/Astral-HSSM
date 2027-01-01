@@ -19,6 +19,56 @@ from typing import Any
 
 from .artifact_support import RedirectGuard, file_sha256, now_utc, robots_permit, validate_url
 
+MUTABLE_REVISIONS = {"main", "master", "latest", "head", "develop"}
+
+
+def validate_integrity_mode(item: dict[str, Any]) -> tuple[str | None, bool]:
+    """Return (expected_sha256, pin_on_first_download) or raise ValueError.
+
+    Exactly one integrity mode must be active:
+    1. pre-pinned ``expected_sha256`` (64-hex), or
+    2. ``pin_on_first_download=true`` with an immutable source identifier
+       (full Git commit SHA / immutable HF revision / content-addressed URL).
+    Mutable revision strings are rejected outright.
+    """
+    expected = item.get("expected_sha256")
+    pin = bool(item.get("pin_on_first_download"))
+    version = str(item.get("source_version") or "").strip()
+    if version.lower() in MUTABLE_REVISIONS:
+        raise ValueError(f"mutable revision {version!r} is not accepted for fixed artifacts")
+    if expected:
+        if pin:
+            raise ValueError("choose one integrity mode: expected_sha256 or pin_on_first_download, not both")
+        if len(expected) != 64 or any(ch not in "0123456789abcdefABCDEF" for ch in expected):
+            raise ValueError("expected_sha256 must be a 64-character hexadecimal SHA-256")
+        return expected.lower(), False
+    if pin:
+        if not version:
+            raise ValueError("pin_on_first_download requires a non-empty immutable source_version")
+        if not re.fullmatch(r"[0-9a-f]{40}", version) and not re.fullmatch(r"[0-9a-f]{64}", version):
+            # Only full-length immutable identifiers (Git SHA, HF revision, content hash) are accepted.
+            raise ValueError("pin_on_first_download requires an immutable 40/64-hex revision identifier")
+        return None, True
+    raise ValueError("artifact has no integrity mode: provide expected_sha256 or pin_on_first_download=true with an immutable revision")
+
+
+def _pin_path(out_dir: Path) -> Path:
+    return out_dir / "pin_manifest.json"
+
+
+def _write_pin_atomic(out_dir: Path, pin: dict[str, Any]) -> None:
+    tmp = _pin_path(out_dir).with_suffix(".tmp")
+    tmp.write_text(json.dumps(pin, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(_pin_path(out_dir))
+
+
+def _check_pinned(out_dir: Path, item: dict[str, Any], digest: str, url: str) -> None:
+    stored = json.loads(_pin_path(out_dir).read_text(encoding="utf-8"))
+    if stored.get("url") != url or stored.get("source_version") != item.get("source_version"):
+        raise ValueError("pin manifest identity changed; invalidate cache and re-pin with a new immutable revision")
+    if stored.get("sha256") != digest:
+        raise ValueError(f"downloaded bytes no longer match first-download pin: {digest} != {stored.get('sha256')}")
+
 
 def download_one(item: dict[str, Any], cache_root: Path, user_agent: str, robot_token: str, min_delay: float) -> dict[str, Any]:
     sid = item["source_id"]
@@ -38,9 +88,7 @@ def download_one(item: dict[str, Any], cache_root: Path, user_agent: str, robot_
     final_path = out_dir / Path(item["filename"]).name
     part_path = final_path.with_suffix(final_path.suffix + ".part")
     manifest_path = out_dir / "manifest.json"
-    expected = item.get("expected_sha256")
-    if expected and (len(expected) != 64 or any(ch not in "0123456789abcdefABCDEF" for ch in expected)):
-        raise ValueError("expected_sha256 must be a 64-character hexadecimal SHA-256")
+    expected, pin_mode = validate_integrity_mode(item)
     if final_path.exists():
         digest = file_sha256(final_path)
         try:
@@ -51,6 +99,8 @@ def download_one(item: dict[str, Any], cache_root: Path, user_agent: str, robot_
             manifest_hash = None
             same_source = False
         if same_source and manifest_hash and digest.lower() == manifest_hash.lower() and (not expected or digest.lower() == expected.lower()):
+            if pin_mode:
+                _check_pinned(out_dir, item, digest.lower(), url)
             return {"source_id": sid, "status": "cached", "sha256": digest, "path": str(final_path)}
         final_path.unlink()
     max_bytes = int(item.get("max_bytes", 1_000_000_000))
@@ -107,7 +157,14 @@ def download_one(item: dict[str, Any], cache_root: Path, user_agent: str, robot_
             if expected and actual.lower() != expected.lower():
                 part_path.unlink(missing_ok=True)
                 raise ValueError(f"SHA-256 mismatch: expected {expected}, got {actual}")
+            if pin_mode and _pin_path(out_dir).exists():
+                _check_pinned(out_dir, item, actual, url)
             part_path.replace(final_path)
+            if pin_mode and not _pin_path(out_dir).exists():
+                _write_pin_atomic(out_dir, {
+                    "source_id": sid, "url": url, "source_version": item.get("source_version"),
+                    "sha256": actual, "pinned_at": now_utc(), "size_bytes": total,
+                })
             part_meta.unlink(missing_ok=True)
             manifest = {
                 "source_id": sid, "url": url, "filename": final_path.name,

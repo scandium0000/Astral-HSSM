@@ -99,20 +99,73 @@ def _math_text(node: ET.Element) -> str:
         return ""
     if tag == "t":
         return node.text or ""
+    if tag not in _KNOWN_MATH_TAGS:
+        DOCX_PARSE_WARNINGS.append(f"UNSUPPORTED_OMML:{tag}")
+        # Explicit marker + children text so content is never silently dropped.
+        return f"[UNSUPPORTED_OMML:{tag}] " + "".join(_math_text(child) for child in node)
     return "".join(_math_text(child) for child in node)
 
 
+# Unsupported OMML construct warnings collected during the last read_docx call.
+DOCX_PARSE_WARNINGS: list[str] = []
+
+_KNOWN_MATH_TAGS = {"r", "f", "sSup", "sSub", "sSubSup", "rad", "nary", "oMath", "oMathPara",
+                    "e", "num", "den", "sub", "sup", "deg", "arg", "lim", "t"}
+
+
 def _paragraph_text(paragraph: ET.Element) -> str:
-    plain = "".join((n.text or "") for n in paragraph.iter() if n.tag.startswith("{" + W_NS + "}") and _local(n) in {"t", "instrText"})
-    equations = ["$" + _math_text(n) + "$" for n in paragraph.iter() if n.tag == "{" + M_NS + "}oMath"]
-    if equations:
-        plain = (plain + " " if plain else "") + " ".join(equations)
-    return plain
+    """Walk paragraph children in document order, emitting runs and inline math at their exact positions."""
+    parts: list[str] = []
+
+    def walk(node: ET.Element) -> None:
+        for child in node:
+            tag = _local(child)
+            if child.tag == "{" + M_NS + "}oMathPara":
+                # Display math paragraph-level container: emit each contained oMath in order.
+                inner = []
+                for sub in child:
+                    if _local(sub) == "oMath":
+                        inner.append("$" + _math_text(sub) + "$")
+                if inner:
+                    parts.append("".join(inner))
+            elif child.tag == "{" + M_NS + "}oMath":
+                parts.append("$" + _math_text(child) + "$")
+            elif tag in {"t", "instrText"}:
+                parts.append(child.text or "")
+            elif tag == "tab":
+                parts.append("\t")
+            elif tag in {"br", "cr"}:
+                parts.append("\n")
+            else:
+                walk(child)
+
+    walk(paragraph)
+    return "".join(parts)
+
+
+DOCX_MAX_MEMBERS = 1000
+DOCX_MAX_TOTAL_UNCOMPRESSED = 200 * 1024 * 1024
+DOCX_MAX_MEMBER_UNCOMPRESSED = 100 * 1024 * 1024
+
+
+def _check_zip_limits(names_info: list[zipfile.ZipInfo]) -> None:
+    """Fail closed on zip-bomb style archives before reading any extracted content."""
+    if len(names_info) > DOCX_MAX_MEMBERS:
+        raise ValueError(f"archive exceeds member limit: {len(names_info)} > {DOCX_MAX_MEMBERS}")
+    total = sum(info.file_size for info in names_info)
+    if total > DOCX_MAX_TOTAL_UNCOMPRESSED:
+        raise ValueError(f"archive exceeds total uncompressed size limit: {total} > {DOCX_MAX_TOTAL_UNCOMPRESSED}")
+    for info in names_info:
+        if info.file_size > DOCX_MAX_MEMBER_UNCOMPRESSED:
+            raise ValueError(f"archive member exceeds per-member size limit: {info.filename} = {info.file_size}")
 
 
 def read_docx(path: Path) -> tuple[str, bool]:
+    DOCX_PARSE_WARNINGS.clear()
     with zipfile.ZipFile(path) as zf:
-        names = zf.namelist()
+        names_info = zf.infolist()
+        _check_zip_limits([x for x in names_info if not x.is_dir()])
+        names = [x.filename for x in names_info]
         xml = zf.read("word/document.xml")
     root = ET.fromstring(xml)
     ns = {"w": W_NS}
