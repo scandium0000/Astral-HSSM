@@ -1,0 +1,452 @@
+{
+  "project": "Astral-HSSM",
+  "generated_at": "2027-01-01T14:35:21+00:00",
+  "sources": [
+    {
+      "key": "gsm8k_en_math",
+      "repo_id": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "license": "mit",
+      "license_lane": "permissive_attribution_or_software",
+      "usage": "train_candidate",
+      "languages": [
+        "en"
+      ],
+      "domain": "math_word_problems",
+      "description": "Human-authored grade-school mathematical word problems with worked solutions.",
+      "selected_files": [
+        "README.md",
+        "main/test-00000-of-00001.parquet",
+        "main/train-00000-of-00001.parquet",
+        "socratic/test-00000-of-00001.parquet",
+        "socratic/train-00000-of-00001.parquet"
+      ],
+      "file_hashes": {
+        "main/test-00000-of-00001.parquet": {
+          "bytes": 419088,
+          "sha256": "ee7b8da9e381df27b9e3f7758a159ab2bdaa4dbaa910546cbbc47e0cb44e4f59"
+        },
+        "main/train-00000-of-00001.parquet": {
+          "bytes": 2306545,
+          "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d"
+        },
+        "socratic/test-00000-of-00001.parquet": {
+          "bytes": 486995,
+          "sha256": "477dba7028204b465491b8f346ec774262ccd77147d942a0881e94cc6da7c99e"
+        },
+        "socratic/train-00000-of-00001.parquet": {
+          "bytes": 2677259,
+          "sha256": "54eb5fd2105a9126ac6410541b2e9dbe0199701258957c9af02d9ed675c90378"
+        }
+      },
+      "normalized_paths": [
+        "normalized/eval_only/gsm8k_en_math.test.jsonl",
+        "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+        "normalized/unassigned_review/gsm8k_en_math.unspecified.jsonl"
+      ],
+      "bucket_counts": {
+        "unassigned_review": 1,
+        "eval_only": 2638,
+        "train_candidate": 14946
+      }
+    },
+    {
+      "key": "ai2_arc_en_science",
+      "repo_id": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "license": "cc-by-sa-4.0",
+      "license_lane": "sharealike",
+      "usage": "train_candidate",
+      "languages": [
+        "en"
+      ],
+      "domain": "school_science_mcq",
+      "description": "Grade-school science multiple-choice questions; keep ARC-Easy and ARC-Challenge identifiable.",
+      "selected_files": [
+        "ARC-Challenge/test-00000-of-00001.parquet",
+        "ARC-Challenge/train-00000-of-00001.parquet",
+        "ARC-Challenge/validation-00000-of-00001.parquet",
+        "ARC-Easy/test-00000-of-00001.parquet",
+        "ARC-Easy/train-00000-of-00001.parquet",
+        "ARC-Easy/validation-00000-of-00001.parquet",
+        "README.md"
+      ],
+      "file_hashes": {
+        "ARC-Challenge/test-00000-of-00001.parquet": {
+          "bytes": 203808,
+          "sha256": "62f03257e737aed263f55c6abf87c7bb0028a44a6bdd2a26eb1279eb42c1d1e9"
+        },
+        "ARC-Challenge/train-00000-of-00001.parquet": {
+          "bytes": 189909,
+          "sha256": "e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb"
+        },
+        "ARC-Challenge/validation-00000-of-00001.parquet": {
+          "bytes": 55743,
+          "sha256": "395a5c88d1580d69855fbaee9450270578df1ad5af6259771cd0a42c20e99f05"
+        },
+        "ARC-Easy/test-00000-of-00001.parquet": {
+          "bytes": 346257,
+          "sha256": "4160597d618ae851c7eb04e281574f3f654776216ac6b6641588d64527b47177"
+        },
+        "ARC-Easy/train-00000-of-00001.parquet": {
+          "bytes": 330598,
+          "sha256": "b315db8a4be597dc7daa50a4e70d48dd7c990c32085629e6ccd8c926beaa80b5"
+        },
+        "ARC-Easy/validation-00000-of-00001.parquet": {
+          "bytes": 86080,
+          "sha256": "ed890ff1e4cef7a7140d3a30dcea3ed2c9d467c6458f447ad9ef0176d8dcbb74"
+        }
+      },
+      "normalized_paths": [
+        "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+        "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+        "normalized/unassigned_review_sharealike/ai2_arc_en_science.unspecified.jsonl",
+        "normalized/validation_only_sharealike/ai2_arc_en_science.validation.jsonl"
+      ],
+      "bucket_counts": {
+        "unassigned_review_sharealike": 1,
+        "eval_only_sharealike": 3548,
+        "train_candidate_sharealike": 3370,
+        "validation_only_sharealike": 869
+      }
+    },
+    {
+      "key": "jaquad_ja_reading_qa",
+      "repo_id": "SkelterLabsInc/JaQuAD",
+      "revision": "05600ff310a0970823e70f82f428893b85c71ffe",
+      "license": "cc-by-sa-3.0",
+      "license_lane": "sharealike",
+      "usage": "train_candidate",
+      "languages": [
+        "ja"
+      ],
+      "domain": "reading_comprehension",
+      "description": "Japanese extractive QA over selected Wikipedia passages; human-authored question-answer pairs.",
+      "selected_files": [
+        "README.md",
+        "data/dev/jaquad_dev_0000.json",
+        "data/dev/jaquad_dev_0001.json",
+        "data/dev/jaquad_dev_0002.json",
+        "data/dev/jaquad_dev_0003.json",
+        "data/train/jaquad_train_0000.json",
+        "data/train/jaquad_train_0001.json",
+        "data/train/jaquad_train_0002.json",
+        "data/train/jaquad_train_0003.json",
+        "data/train/jaquad_train_0004.json",
+        "data/train/jaquad_train_0005.json",
+        "data/train/jaquad_train_0006.json",
+        "data/train/jaquad_train_0007.json",
+        "data/train/jaquad_train_0008.json",
+        "data/train/jaquad_train_0009.json",
+        "data/train/jaquad_train_0010.json",
+        "data/train/jaquad_train_0011.json",
+        "data/train/jaquad_train_0012.json",
+        "data/train/jaquad_train_0013.json",
+        "data/train/jaquad_train_0014.json",
+        "data/train/jaquad_train_0015.json",
+        "data/train/jaquad_train_0016.json",
+        "data/train/jaquad_train_0017.json",
+        "data/train/jaquad_train_0018.json",
+        "data/train/jaquad_train_0019.json",
+        "data/train/jaquad_train_0020.json",
+        "data/train/jaquad_train_0021.json",
+        "data/train/jaquad_train_0022.json",
+        "data/train/jaquad_train_0023.json",
+        "data/train/jaquad_train_0024.json",
+        "data/train/jaquad_train_0025.json",
+        "data/train/jaquad_train_0026.json",
+        "data/train/jaquad_train_0027.json",
+        "data/train/jaquad_train_0028.json",
+        "data/train/jaquad_train_0029.json"
+      ],
+      "file_hashes": {
+        "data/dev/jaquad_dev_0000.json": {
+          "bytes": 855457,
+          "sha256": "8712bc34623c6fec856f170ff0b8566421c3c261752b1797b94938f48c1f7bc4"
+        },
+        "data/dev/jaquad_dev_0001.json": {
+          "bytes": 800689,
+          "sha256": "6d777275f61b0250eb2d8f595bf6c602afecb7b7406e7c0c9c3b9d763027068d"
+        },
+        "data/dev/jaquad_dev_0002.json": {
+          "bytes": 745518,
+          "sha256": "b9c6cc23e5ae647eba6286189bac293a16a28b01ca707e1dc956bfcb13a04389"
+        },
+        "data/dev/jaquad_dev_0003.json": {
+          "bytes": 620520,
+          "sha256": "041fe1fdcb32d95974afaae0fb151aed8ee9394889349bb0b5a1c921391cb1d0"
+        },
+        "data/train/jaquad_train_0000.json": {
+          "bytes": 790020,
+          "sha256": "7c76df56ad78b2e083eddfa79d0d2af216b9ef6f7d8d5f9cf58104319cbdbabd"
+        },
+        "data/train/jaquad_train_0001.json": {
+          "bytes": 814618,
+          "sha256": "e1228d84518af8d818eb904a4b24ac1469859b966d6ef1ad531c327da016be55"
+        },
+        "data/train/jaquad_train_0002.json": {
+          "bytes": 843609,
+          "sha256": "fb6184f5e935f56176de4ee5d8fd8792eca857fdcf60307d8a547a868bd215bd"
+        },
+        "data/train/jaquad_train_0003.json": {
+          "bytes": 658016,
+          "sha256": "7671092aa3ff751757ed98fb702c2c2a16453d70ff309e21d5314a3e84c83f61"
+        },
+        "data/train/jaquad_train_0004.json": {
+          "bytes": 790560,
+          "sha256": "c62b1b1a1fb074aff496db6005a5b7786bb52509765d9ad20c6478d8d14a8bb3"
+        },
+        "data/train/jaquad_train_0005.json": {
+          "bytes": 775597,
+          "sha256": "ec9e0d43eb689581e081248ee9ac231900b517a77950ec4a36705e6f981f9618"
+        },
+        "data/train/jaquad_train_0006.json": {
+          "bytes": 717697,
+          "sha256": "d88329741cf61424795b9a29a1cce891a2db53c4336a2cfbb6fc8f03da6a602f"
+        },
+        "data/train/jaquad_train_0007.json": {
+          "bytes": 800496,
+          "sha256": "f12f859043a9c83b1079ff82922b7e3b1a329022524f39a123519f45c8fe7a25"
+        },
+        "data/train/jaquad_train_0008.json": {
+          "bytes": 752172,
+          "sha256": "2a302ed2cb0ed592530b9ea7875cdee66025086ec86fe60d7aa7ae3426230b39"
+        },
+        "data/train/jaquad_train_0009.json": {
+          "bytes": 796964,
+          "sha256": "4531612d3164d72f3c0f9ad935157f3e4ff79ef7647268c80b615a9a8b0a3ff7"
+        },
+        "data/train/jaquad_train_0010.json": {
+          "bytes": 797173,
+          "sha256": "dec81ba04ff3fe719e51f8fb4fd9d0eec276963a639e38de3007ad47fc7c1947"
+        },
+        "data/train/jaquad_train_0011.json": {
+          "bytes": 785342,
+          "sha256": "1af7da9c0643e29360f0611ff42e74ec7bb477110c891a833e7ea8fb876d9892"
+        },
+        "data/train/jaquad_train_0012.json": {
+          "bytes": 579524,
+          "sha256": "9af2a3a32100323d5fcb71183d4b0c31600e36d4bfca278f29764d40a881b853"
+        },
+        "data/train/jaquad_train_0013.json": {
+          "bytes": 742690,
+          "sha256": "9ef3c3c8b2af358edaa59a909224a68b9ad7548d07190f2298c137d075601365"
+        },
+        "data/train/jaquad_train_0014.json": {
+          "bytes": 728197,
+          "sha256": "4b2ed95653f64b724879c091710360b72e9c93b40c71b4281d64e7a56a3ae3f7"
+        },
+        "data/train/jaquad_train_0015.json": {
+          "bytes": 757375,
+          "sha256": "0ac78419e6196fb9fd0cfb690a6fb9cf5ab7c95ceb509cbdc02947d926952a60"
+        },
+        "data/train/jaquad_train_0016.json": {
+          "bytes": 762747,
+          "sha256": "a64b45cf5b2c080dbd6ecbc6c9e8f41ddeb5411f1b1b690cce4b8537a1003819"
+        },
+        "data/train/jaquad_train_0017.json": {
+          "bytes": 771769,
+          "sha256": "b4cd902d2c85417369e83990f48d87f60191c2444b9747160f9f89d3a2943c96"
+        },
+        "data/train/jaquad_train_0018.json": {
+          "bytes": 807423,
+          "sha256": "5c9b12ec323ecd5156bab3babc2538db9d822ab58d08ad30a35833f1e3052aab"
+        },
+        "data/train/jaquad_train_0019.json": {
+          "bytes": 795900,
+          "sha256": "c034bf47fab11ac6619f6778416d93397b25492691d2b81872159e7431ff123d"
+        },
+        "data/train/jaquad_train_0020.json": {
+          "bytes": 775251,
+          "sha256": "72b68f6eb8a6ca80ee0d9b8c55577720c8b105249764b1307222caea84bcaf20"
+        },
+        "data/train/jaquad_train_0021.json": {
+          "bytes": 803654,
+          "sha256": "be072517a36dbf5ccce7d47960e577ca64f4687de5a8f1a075f033c551fe3c39"
+        },
+        "data/train/jaquad_train_0022.json": {
+          "bytes": 855399,
+          "sha256": "9ca6aa5628dc299f9f4071779051f3218aba896f6c5f4688d2a1770f8997813e"
+        },
+        "data/train/jaquad_train_0023.json": {
+          "bytes": 745120,
+          "sha256": "a32c64bdd7860dd47a2aef47316443cf5d3b0c5e2fd472c4ef1058f70ebdd968"
+        },
+        "data/train/jaquad_train_0024.json": {
+          "bytes": 770649,
+          "sha256": "25051484c69c99bcd8eb2ce4687599a40d070e544a672231b935cdeb048d6b4d"
+        },
+        "data/train/jaquad_train_0025.json": {
+          "bytes": 778422,
+          "sha256": "98b5c1320d3626eef8a312186b04695fce476a73f90877ffdaccf66d22cf9b8a"
+        },
+        "data/train/jaquad_train_0026.json": {
+          "bytes": 763484,
+          "sha256": "fa3f3207aa6835b80ed60f0c82a1ab610e91d318bb722460a99d38cf872b73b4"
+        },
+        "data/train/jaquad_train_0027.json": {
+          "bytes": 762216,
+          "sha256": "10eb3445245974b2eb667ece0aeae7a3d60430c179bc5517b2988eb71ae8e3c4"
+        },
+        "data/train/jaquad_train_0028.json": {
+          "bytes": 945484,
+          "sha256": "c814d1818ded64be1489982d06860bd1f530b6a5d33341895d93645762758908"
+        },
+        "data/train/jaquad_train_0029.json": {
+          "bytes": 245699,
+          "sha256": "ec85984d650271cd2ca697058ec8c26fca306dfab2249b505efd727c5e959232"
+        }
+      },
+      "normalized_paths": [
+        "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+        "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl"
+      ],
+      "bucket_counts": {
+        "validation_only_sharealike": 3939,
+        "train_candidate_sharealike": 31748
+      }
+    },
+    {
+      "key": "yakugakuqa_ja_pharmacy",
+      "repo_id": "EQUES/YakugakuQA",
+      "revision": "e4269c3ad8d03da790af5dfcf6957e2a057f32ff",
+      "license": "cc-by-sa-4.0",
+      "license_lane": "sharealike",
+      "usage": "specialized_candidate",
+      "languages": [
+        "ja"
+      ],
+      "domain": "pharmacy_exam",
+      "description": "Japanese pharmacist national-exam questions, answers and commentaries; isolate as a specialized domain.",
+      "selected_files": [
+        "README.md",
+        "data.jsonl",
+        "metadata.jsonl"
+      ],
+      "file_hashes": {
+        "data.jsonl": {
+          "bytes": 6365835,
+          "sha256": "b7b08ff9b0b0c48d0282569cc42d68b6233174a33849fd80344a6e80bb265414"
+        },
+        "metadata.jsonl": {
+          "bytes": 278942,
+          "sha256": "b887b5995135a372e24d3ac69062373732135cda2db36f5950d84b8575234b09"
+        }
+      },
+      "normalized_paths": [
+        "normalized/unassigned_review_sharealike/yakugakuqa_ja_pharmacy.unspecified.jsonl"
+      ],
+      "bucket_counts": {
+        "unassigned_review_sharealike": 8971
+      }
+    },
+    {
+      "key": "belebele_multilingual_eval",
+      "repo_id": "facebook/belebele",
+      "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+      "license": "cc-by-sa-4.0",
+      "license_lane": "sharealike",
+      "usage": "eval_only",
+      "languages": [
+        "ja",
+        "ru",
+        "en"
+      ],
+      "domain": "multilingual_reading_comprehension",
+      "description": "122 language varieties; maintainers explicitly designate it as a test benchmark, never use for training/validation.",
+      "selected_files": [
+        "README.md",
+        "data/README",
+        "data/eng_Latn.jsonl",
+        "data/jpn_Jpan.jsonl",
+        "data/rus_Cyrl.jsonl"
+      ],
+      "file_hashes": {
+        "data/eng_Latn.jsonl": {
+          "bytes": 836071,
+          "sha256": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31"
+        },
+        "data/jpn_Jpan.jsonl": {
+          "bytes": 1716297,
+          "sha256": "c5cc2184b7468196ea8a1c37382ab9e80640edd410266a381a42a05cbc0d2605"
+        },
+        "data/rus_Cyrl.jsonl": {
+          "bytes": 3574715,
+          "sha256": "e8b81853605b97e993af07a34ad2c0a48ccd8dab80956b0650a161e8fea00de5"
+        }
+      },
+      "normalized_paths": [
+        "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl"
+      ],
+      "bucket_counts": {
+        "eval_only_sharealike": 2701
+      }
+    },
+    {
+      "key": "xquad_ru_eval",
+      "repo_id": "google/xquad",
+      "revision": "51adfef1c1287aab1d2d91b5bead9bcfb9c68583",
+      "license": "cc-by-sa-4.0",
+      "license_lane": "sharealike",
+      "usage": "eval_only",
+      "languages": [
+        "ru"
+      ],
+      "domain": "crosslingual_extractive_qa",
+      "description": "Professionally translated Russian extractive-QA benchmark; evaluation only.",
+      "selected_files": [
+        "README.md",
+        "xquad.ru/validation-00000-of-00001.parquet"
+      ],
+      "file_hashes": {
+        "xquad.ru/validation-00000-of-00001.parquet": {
+          "bytes": 321728,
+          "sha256": "90034e23fcdf29dbfc589951a160240cbf8e82afcb10995cfaf7e4ea98d10232"
+        }
+      },
+      "normalized_paths": [
+        "normalized/eval_only_sharealike/xquad_ru_eval.unspecified.jsonl",
+        "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl"
+      ],
+      "bucket_counts": {
+        "eval_only_sharealike": 1191
+      }
+    },
+    {
+      "key": "ru_gpqa_diamond_eval",
+      "repo_id": "AvitoTech/ru_gpqa_diamond",
+      "revision": "b45416939914e578e424e7fe399af0f2f1b0a158",
+      "license": "cc-by-4.0",
+      "license_lane": "permissive_attribution_or_software",
+      "usage": "eval_only",
+      "languages": [
+        "ru"
+      ],
+      "domain": "advanced_science_qa",
+      "description": "Russian GPQA-Diamond translation; keep as held-out evaluation, not SFT material.",
+      "selected_files": [
+        "README.md",
+        "test.csv",
+        "validation.csv"
+      ],
+      "file_hashes": {
+        "test.csv": {
+          "bytes": 255080,
+          "sha256": "93974d48f2090b85d8ce6e88189b74150be3239cc27b951f6e1b6080d17cc832"
+        },
+        "validation.csv": {
+          "bytes": 12791,
+          "sha256": "9c1c2140e6479f31cb1e47dd4430ac1cd16cb1b9e494b6ce5de5aa3c83be782c"
+        }
+      },
+      "normalized_paths": [
+        "normalized/eval_only/ru_gpqa_diamond_eval.test.jsonl",
+        "normalized/eval_only/ru_gpqa_diamond_eval.unspecified.jsonl",
+        "normalized/eval_only/ru_gpqa_diamond_eval.validation.jsonl"
+      ],
+      "bucket_counts": {
+        "eval_only": 204
+      }
+    }
+  ]
+}

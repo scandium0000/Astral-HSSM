@@ -1,0 +1,3402 @@
+{
+  "policy": "rows with any heuristic PII hit excluded from the clean release; full unfiltered data remains in the local store",
+  "excluded_count": 485,
+  "excluded": [
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "idladhmmnihmmkhkebidalajpmapojidnnemecndoadfffboggkoonhnkcnlpfie"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "moemiefhhgpeneicgmocmfiihimihllgoolhfkcdhbblegimbpfpnfdahdjnilfi"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ikpaieohdlbokbonehplphljlolkffefejjndnpkjoibbhemigikdhhoalpenili"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ihdjoakeoojofalnoobllggidgdkedpjhhemogcmcomikdhpihngkiiljbncflbe"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kgkjlinanmminpkihkhnfmbmncfphhmdaehonokljggppbeaimnamjbmdfdjoicb"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "flhfhkjpibbdcbnncndejihbipingkkkmgomplldcnopniblipioiopkkmbaompn"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gpnapfddkibcakgaolbdondeallkjiimjjhnlgkaehgbhbbmigineeiihcmmpdon"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hghjlgojhohlijhmdomdchbijoppnhadcpnmmhfojndofhedohgiikllekjnkjco"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nanfakekfobikkgijnpjlnghfealkicgkgkbglcdoknjamalflfonfnaendanean"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "koiboioedkolajfifcdgjkmkhimojphchogimognlpjbglhcdoeaeljfhcpodkhi"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lhgpihieaahmocakjgopkagnhihhljiamlmdgaaacfelggopoiokpkopcjghnbec"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jgikglmmgkjopcenhfdcogmknpdoaicncbendgnpfjjddhhnclonacpijdjhpnlk"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lochhfgcmlbodmapcjjolcippknngkdihbhmfepjnjiehklmppjkgppaplfepcjb"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "felamfadaekjaldinkojlinljpmjmbeodnmpkcljcicjdboldcbkmlebplajofka"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nbbanplhnnflojnopnlnhlojokflikdfdoggdocncofmckbcllehpafecdnhammn"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "oobeembbhlnkhokmhjhfmnaknnoomnpldmkhaaoiajmganfbgkhdeiadbfmiembp"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gmgbchmiincpmdhhlpdoaolcnomfhedlajpidkbnkpbofchnijlphohnhfhmedgg"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "alnpgillgojgoidkdhppnjbljpoimfbegcpinfaenbgoedlndlegppjlfkekmlck"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dnglfdmmolplmfanhkncimfbddkhnkanggemlgjlonjnnoikjdgaobpfjifgecpl"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "phjkdpllmieeaiodbifpbnmoihbfbglabkhdffagkomhdockijphmihjokjogglj"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ioikbjhaajkiknpgkmjlnjckhningelbkogdhefmhamnklkeaknkcpfgnpcojdib"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kbdmfedneeplmcliaiildmplgglhkknmhogfcmaafnhlineimkmnjknaliefanmk"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "khmflmonapdcagdghggdgbknkgloohpnimlghckabkngpddkpapgihngbmpopkjg"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "miflknlgglgonglkopaanjihmdcajbhaehlphhaaflfgfnbaeoegpginbhhcggpi"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "oemnccppcimbimngdfegdohefpbpbeccmpmninmjggnmphfomdpbjflgfkbommgi"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bhmhognihgnkekimjbkpjoiidpfoajjckfoblgeohekdmllhmmgkidgdgacdahap"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "dmfnkfdmacgdhfapldnooclddpjecghlemfoienokgchklohlnhljpdpjpcahbnc"
+    },
+    {
+      "file": "normalized/eval_only/gsm8k_en_math.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hkimnmmgkopcogbhkkaaejmaebeonlhganikdbkgohpmcghjafoccpeifbfnphoh"
+    },
+    {
+      "file": "normalized/eval_only/ru_gpqa_diamond_eval.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ekdlngcgnaggfoakhffoabopmgimigcnhgloneenhojobpgajlhjgpohpnkioeel"
+    },
+    {
+      "file": "normalized/eval_only/ru_gpqa_diamond_eval.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "dkedaabafaelaphmdnogapckdbjlcflecpcfpgmooagpbfajbehojppikomnofek"
+    },
+    {
+      "file": "normalized/eval_only/ru_gpqa_diamond_eval.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lcapelodblhiooljlnkphplcnpjdohabpjjdeildpoogkagkjdfldakicephdhjf"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bideipgmbjedcalojgoofbeepcoibhnohkogkhjgeldejhlamfgmnbkbgfpjoadn"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hjifbakimcjpcoodackkhgabejfdgccehlmpmihpnohbicgohaododmpdhjeimia"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pbjjnaamdpacjpgijfipnfmapclmgoliecdpnpcadgpchkiiokogjhiapfanolab"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gkfllmcioloikjkimjojdjpmjcmgokokblgembaopkfihkfnjjonnjlmkkbniepj"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "anmmmlcfpodpnnhhhhjiglpkhlbnofenonnbhbjenafacmkjnnjnnilglpnfdaif"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "bopiaijibaneclcpggdililmhppjhgklbcmfbpojciefcnchnnibajllmclohknk"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "celfonipcedllkphpmonlhlobaegjhmgfglpgglejlncjbaccfanmbnieigapmda"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "jhbijlfjlnbfhpkhnllpilpcgloiapbdpiammpjclgdldpalejcbpclejajpnhhk"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "npppingoonpglliiodpjbgohmcfmekhindodheidbnddigflhcdbcphclbgkicnm"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "eflmjeafjkkachicnkgdkdaahdbmnimnlcccamlofkaomijhcmhookkgjlplhmkk"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dhkmfpkoodgiimooabblfkogkgompjlgnjmdcboooipanhnmejdcdokhopkighdj"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mecmhodlhjdjkgmodhnloogpmjnoekmkiccidafjglahgocjabhplofaifnehhne"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "cfkknogddiemaaaoiblgchkmggmnnoplcnplkijeilnhklopgidleckfcpgncpie"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hlmlnmogpgjepcclfbkeiibceppihekdfgkfonfedkjejjhodlameiiigkdifimi"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ocfcepfhfkiheblmockghokajmhglmfhnkhphhnpppbohjhmcjiijhampckhdoki"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "eadmbbeaohljphcfpdognfiaifgnijpiglkhomnjbgmfhbgjgeehkmbkeoicpnbl"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "blgpdbffcgemhedkpgnokliojjhmioeclnfcjdepmompbgegoigbgipokdmbbhdh"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ohbdihglonhjnmkijonampiegniedglcipgjnlahioohglookkfnnfpecjgkafgh"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "oapkdbdlbfidnlcjechmdaalpnkkjdbaohmehjnglhijjokdlnnoohkdmghdeemh"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cibdpjppkndblanoolidfeamgglgfjoldleailmalfpnmagflklijnhopiihlfph"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "aiffhjpinphomiihmnehgjgbipbaceacaabcbbflbedmiipcgfajpjfjcekpfjkm"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "loknmogoiigogjfdpjfcieialhkljbpcololjelkdfeebljidhdnimhphfhieahd"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "objlpoacphlbhnnnjkkjkpkcingaeceeicoeokoikbkhbkeomfakihbipcomebeg"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bcijcgjobcgjldgdfdpobijbdhjnglgcmejehahonnkgplnokalkhpapmdpaenak"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nphapbnokminomimjlppfmchhlilnbjkpkdegefbigkneicdloajdaolmhdcggka"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "keinmfnechnjhbhcbdmfidehdcbcdjkloekmlpkljiphgnnjfhhmjgnookojllbb"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gmdohkkalnkpgjmnkhebgblbiigbkoejhfmbfcjkjhnhmipkmmpbnajcjaikaldl"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gpggkcofdigmccmmpjihecccokjohimhkiloeojonpkihlmnlmbggnhpcggghode"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ajjmcgijgdoghemlhcppkidkjfljplbpfddnaepnnhjllpplmkldggnhogpmnefa"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "aljdonddkijlpkmhjjjokiilfmghcgpafigmgnidjdbdnkpgfnaomcgbmmoeghob"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ljaahphohpilgpodbpcbjcjiddedcepidhgjciahaegepikkpekajipngdficlkf"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lbiledmcldkoefalpndfhbgbeaehkogoghpkgkbpbmbpnajojhcaakcflffkdbco"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ccchnklnfkdpjipfgeccoemikfmfkfbceoljkfhhnpchfokiljgmnhjhoijgiegm"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dkdfmmkgpoioikggmopbimicbnhpacibcjdehapehanclipfhelbkgccibikejkb"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bhjpgpcofofcjcocodfkghhlhojmhjmaopckpaaichmjmmilinijbndbelbdebed"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ffpibdpepidmibcbhkjljhnjcnadabbmnmnnahkmmmnihjknfmjgjjfnkjfnblel"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nmjlobfpfhfhljdecjnionpokmmiojdpeaglkghlklojfchgklcaabnhgdnhhplc"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "efgfhnhjbamohojfnemkfllhoefocnebpbimmomogeffhjmnlkokgkodbjjiiggd"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jkpnloalifnfpffjekjgjneiakmllmnllaahgijfbfjjpddlnpnimnkipmnnkpcn"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jogelanpplimkagfeiacodfgggandmnadgjdkkhjmomhpikllhkkbhjlhmmoakem"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gkfnbkpolhfhjmjhgjmmoalcejakkmonhgongjlokopldgcdonghjfojjpjlgece"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "oedapfjhgoolkpgghpmbfofgalbckelplloocghlkanfmidljmmifjokenigjomd"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ehoihppoimgpdmlilgcdbiaoiddnieifnlkiciibhnjkdgeipfbifapjiglhahpp"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ndjaocmdlkldgembjaddhnbgmkiilhlpodkdalebhjbgbpbbdjpmehkninlgikgp"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ilooccpohkfkikjjphmlphgoombpjgnbknbkfpfeadmhikfhndgljafipjmlghkf"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ikbkoakobommpljojijlmgjnfoejkegkjbdfbedfffdgjlfnddknkpelngldijgj"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gbhpjnmhogmnicefjdncbegeenibipingclcilakdpgbchecijkfepgebgmlbgfg"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lddmkbloelhiopmdacdekdhcjlgolnaplcjnopmnifldhjonnggpoghbmhlhmaob"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "aibnikpifdcpgnmfccafglpdlcddlehalbpiapfpaplodoobbgiimgijkljkkjed"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gjnelebnlbkmnbojmlpnmnmniihgkgeiicenbidiidkddapjclhkhjcpjoodbojl"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ahpjhpfcidpaobhbbdfanfonceanhndpffhlakmlkmlmgjopjiddiagehbfgihcc"
+    },
+    {
+      "file": "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "doclblbapgognlnlkopniojapjlkifhincjjmpplkalepdmfmjkobabikkgnlcdd"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hflgjdalljmfcfpdinailpjhfkfhlfnhodngdfpjlpkhgfdmplhkmiimhiholkbc"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "okipbckaaopddpjhcpiknjngkhooiifbndaagpbmhckechcofhblgiajnkegmdcm"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pmkmlhkidhcdahjlphllooolekeookebofkocngiilnmagcbghcahfmflhlajgcl"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "khflffejkhkmklmgnmjhdbmcidambaafphpcfodciiafagcfnjhnblamjjhkldfo"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pbemgleejjacekgjpcalnjedhomingjoploahnbfjlbpdibkbnaigpemcbpbegeg"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nhlmljajahffafkpghjmbncklliigpggojohndfkinphcdajdddjbcpbciiibglb"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "omcnhopkbpgfhhcegommdaecfdchjkpjpijlkiaojbbjocjdnolahiggkdbaikhi"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "dofdidlgggfiopmahfdcfhokggnhmpnhbgojnegjnljmclnoahjchjebhjckkcjc"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mbmngllpimmmmgkdnoogjoibpdnpbmhlkfmbolfjcblabdmkcjgmmfihgeefkkic"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "cakeekdfdkmlhknendfmpicfonhdkheclokbeknhaepgnpofmbhnlhmpgnkkhejl"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hpnllioomkncbagkgndppcefehknblcdidpjgkhfmfmdnkkpemdlgcbhlhkoocai"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bbdkndeajcpfdchjjhjpnmlpndghnpfkkgdhjggigmmbhleooflapicfpgjlfpml"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "akpojmeloogammfkjimjfellbmlhnmgnpkiklnocjebhejkbcfnkbnlccccelahd"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hpnmhjlmpimadohacmchhmleekjjhekfapcfabhoeakkmjagoanofcdccdhlnibf"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ogahkjhbeimlacbhglbakddopdlpheahadpihpnilnhokplfclaaeemkamkmljfb"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jdplnhlafapnkpclpepokpggippojjpoaoolejaigndcnhodkjjpnfgohnbgocfn"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hndjninpcolpledbidaciokfjbahjlnpnkghhgbjjkpkmnbgkmhkfkgfdncffmdl"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "fakpnfbaiffpbcjggmikjlkcjlbiblcfakkaacecehinldekgfkckkebnjhcjlop"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "nambmdcajbalhkhjkfjaaonhopjgiihjbhpiljlppimhfaiipbefhmaoechoebip"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ehpjnimpphklngkbkhcdjpeobdlpcngcnjpnfjkamabheiepcjhdflfjllgnekkf"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nmmklcphfgkdcchflhlkdgoojjmcagligglggiacnohibmgmiiohmlopniopmaja"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pfogpdedbmhihbnnipnpinjllhkmmfiblgldnagjdicglcfpfgliihfhbeodchln"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kelhembhnakiagoimmcjgchomokmhlongegliigmegopfkgolbkihepkjpbkpjbj"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "minlgondikmobfecngneibacnodneiafjechkbofglojdhokplpnohpoflbgmpom"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hedoghkgdplnenaokliceheifjjnaablabpfgpnfoimhgphangppkkgjoillpdmn"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ofpcijlhjngiicdiifccmcblicgcjikdjmcggnachdhbhmokihooljhfjeblcifp"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gjpffahinmjljmkgoipehbjdiempakbdppobibdnnjneplkhdldedgcoiadhkmaa"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "diamlkfoijhninphnjjognjbimfificiebgmhoeielcnjcihpmifnfmajmpbnnoc"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hnbinhlokjknjmjhgipnapbjkcbahigkdkohbgmieejkgmmhbjncmmcmoioblhhh"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gmekhbhjebdcbjbdpgggiiglkglolhinaffcmeikdkabighkfpblkmgaahlcjdkk"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ofecfncbjlglilmoneebndcfconpgnllhglkgkhifplnjjklanemmdbfjmmbgkjh"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "glpafhjmgmmhpmnjcnnlcedhhlbmclebnbfdgeokhgaohnmmaehbbffefhiffdng"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dhmillmnkjpopopcbfijfhpjddllipkgijhhlhnlbhepapaiojmckhafpkhkoogf"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "omahcckgcfpmhgjaebbjhbdgbfiimjlpkonnnppdhmghibmffgjcjpdnjaohmnad"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ojkfhhkppkannmpkilhgpookfffdhcakhbcnggommgiiolmkjbhadbjfdjhekggg"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "medijmjomjeacholfhlmggejoabgpmfnnalmaoleejifolipomakdhjmnpnhgnpn"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ojeeheiknlcoielfiaphgjlhhkelomhcaebdalohgmpoiklipgicfkldmkbgljgb"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kempbbhojmcnbkfpibfpeacelfmfhpokmknghmleodoigeigehkhlohjdigdcmel"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kfmpfofnnjnbamlciaebonpkdlfgaioinijfbdoigbedjmbeholhjilpikjdihdb"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "oanngpakjgahlncankpeodcldgfjklnlcepcomckpommppljphhllkiibmhpjccj"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ljlnhgmnhlhcoeeejfaldifpplbipbialgdlbnlfbmijlhljlbieajadhmkgpkdh"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "llnkanpbfepabfnddckiaakanglplpklnpmikimahgkaendbmfddgipcdeehlbam"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "cpilmmcmigkdomfbipgdkcgdfimbciklkhndepnnjnmchkgjiohpmimdokjlklej"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cikgipopefjlcaeeimhinimpmgnhmlfccbeeplfidlcknjdiomeadiddcinaffcd"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mhjhemdgbacljhpjlnmlfjgkdoffiofmniolckagbgdhogkiiljpjoclcoidemah"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gmfkhkhaminomnimjplogoecajbjcdeggonfcohbnljggcpidbdofefajkikabmh"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hkbgaofnaddnkonpejmkehbakachpjjghopgpmdekohbijodgfighlfogjdlkoje"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mpbhojomljoojlajohdmbgpcmecefegajfblnhbeoklcdhmnjohheefjfakbdmcg"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "fhipnecbmkffpclcihboolddgehjnpnlpiopjajjbmjajfgknmoppdggpmjakckd"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ehnmmchccihbbfiigakbddfffkbadddjckbnddaekkgahmimgiplikkcdfiaaenl"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lobadhakfobcbnngpomnnbpdkcjkkjknikjnplibjijdingibipnbhbonlkkngca"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "edlnkfbknghbpekphaphnkgopkmmmdlkhokannknjnkopglpnbnkgffhomaibmmi"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "emldipijmdcnplkpmjkhooiodbmlhbijljbdhlakfmonjhbhddlmlhplonajffdo"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "clcffenkomklgidjbllaiikhjdbbhkjohimnhkkfibljfbnpjmajijckjdchjdol"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gepgdiboijcpmgfffhmgpkgnmkgiaihcfgoccloopmemoehabbpjjchldciofhna"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "khpdnglcimjhpjklhjlohfimnhidgliopjmafpknoaggcjiiockogleaibaojepg"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "edeoijnkmcehmgkipillogpjdmfljcfdohioofbiidldmohkfielnkgnpgiaogpf"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hhniffgfjgifenfopjbnfnlehmklgfkimoihoahlkoimmplkofhijbebbekliamf"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lglmdalgkkgggfbiopkhgookoopmplchppnaabpfnbjmomlegfohaafdepfpnglb"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kghdnimmpjmemlnfimaibgliddpkoliilpgpponningcgdicdhlpnfaihodbjfai"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ikolhoggohklilcogmnlbhfngihongkgbnkoopikjcgokoplkjidapdmhffeenep"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "onlbiadglinpkpbjoikidppfppckoapcdhkhblhcamcmkbelcjfndhjjmpinhkkn"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kiheohodhklpnlkpipkcoohbfoadfjkohngafegnmcjolhajfknpfmlcdjakkglo"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jcfanjdjdgjnkfpdajfboimagiljocjdaendacalhkdibcionjmpjnmigkndieed"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "okdmgmlnlieokllocimipffmdeiiikioojjlmjpoamdfddaccmfcmenggaikeboc"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pdnlnigfnnpiinpieocikbakggahllkhimhglndoecbajjpelckhkfoeocbikakd"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bmaajlmblhhgpehnlklknnigjddbekjdndiigfhkadhonmfdplegdffjacnmpfgi"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "goeogijjjnjkcgomooimmmgmgnehedkgacgmjnkkmibpnncofafmooidjicdokpn"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "iglceajkbphilecbhenpneimfbncpajgfojeaolkdlnfoeibhpgnopligmndndho"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "fblkhhgdgbmiilppijihohppdeafjdnnmmdggcglkoghjnojjlfjbnjlhjohdeme"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "adcjogjjefhokplphmjngbacibgcfcbopcmbomackhoonegfdggoimpgnlomanhc"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "igcmmepnfcehgfgmfhlglignpphpcfflmoldlklkoljnnlnjdcofjikjibaldjpg"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dcfnmmljpkonjkloiejjkmgcppkpcaoppflgbibpbfjpjhaiiohgcipielecldmh"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hlglogpknipedkiimkpocdkpafgkfkodjmodeehnoankjgnhmmgbodgfpkjgeilk"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "dfjaoibgaikbbdhbmpfobpgdcfdhipdncnbhlgpmjlimnicnmkkocpkcpjclbfcc"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "llcohbikddeginaalhimnceeojconlfdaopokpcbpejijfbpjbcplogelcoamkdk"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "efgnmgapegfldipcgoahagbfhnfmpghonelfaaipohkjehcphalkigngmpomkhol"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lialpnckokhonnoobafekcppflmfbnjpdcjmamapohjmlpenoklojjphnkpolhii"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dngniljkmgpkmoedfcicjflkkifobnlmpfbacfliappefjnhpbhljngpfnhiolfn"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gonefdlkenekchpndgkfbioldhmleeabdomiekgahmhinmnnnijabpfpdlmbpbjd"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jofhlmldejinbaimiphnghjgompgjbmhafcdccglaplckbdaendfelnhpeigjkmp"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jmjjnbebpkbndomccaekokmpeogaeiilpiknljpjhmhbhifjkcpkknhehbbgjpjo"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ghfohihghodlikeoekfafkdgfopinmblecmfindeiilhkfjhafjahpihlihlkjic"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "onmfcbcbkahkijipljmjncdlggpnffehdiahhbepfnmednfedllgeafkpmdbdjkg"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "egknomijbfncgodchllghiogggkfbnlimleoejkpgnidmgkegkmmlmklijcmajha"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ccnhehniakcefmpjcndmhfofccficfjdbfhcmcngbaokacojhaahjnmnnopimhbj"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jdeldcifndokppmpmdhlgidknnmpganklijmklomjjpiflenapnbkcdcanapdlkc"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "apcinaadmganbcbgiimmpnglgohmlkmfbfhidobllonkgdkahmdeecodgheablim"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mafjcemckjnlppnmggopkmbdapbckehbcpeejddlhllghlkbkbgedmhhfahpmmmp"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mmahffjcpdaenepccfdijchidljdcodmpfbhonjkmmkhkkbbolljickoinmnlnbl"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ikalmkpjijnmkjjhbaklcandaofgekbpbhhhkcbbiljoojmlajgkcdbfhpkaigok"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mkidkmmacpnofchmijhgpmhlkeaokdgnlgmhbhbcfmcdfgflcgcjbljjbiohdnin"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "aaakloddclbjdnnmhajojelhijoimgdjfmgfiifmkllpljjpngggkpdlelkclilk"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "edbdjonngngaaannedpkhmemgbmbolehikchdnhgnkimpmbogmiiiihjnlpgbcgf"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ojhipdhljmkiimlilbohmjgpedbakjdighloebmgojdmcehghiecnochjnhnlnha"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hnnpmkjgglhimgnlhbaahgccgklhjolhpfpmnbpnocejnmenkjhaccohknhbpeho"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "delncimeajfhfpahnppajfkhpnkdmfmabjkmmpcdhamnmoonhklmpkpbkomnpcjc"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cjkfihmeopiegkenkiheimpdcofcbgljkpdledljkjiljnlojgjfpgjelkjkpaje"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lokgakckapobcocphjgfnhjmnghhkpopjjoldfnjgomdialbnmncingehnijpoed"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lflfkpnhjcefoefmfmmhohjhpfhpdkcnpogcbndhnfocbangmihnpnglggiepjfp"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gdlnejbdbfinofceifjhnngieojbbeiejmohohiboddacickokinglnnonklfggf"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "bglneokmbfggeaidebiajjdcfeniemdhhpdkopnhdfpjonaknllfnbipfmmlkppi"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "jnijgojblpcnmhonbekodpldhlnilikhjjnckbljhjkcnicjcemoldmpfneeoono"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dngdnkboecjndgpfkbmhcifkhppemdcbeedlglabjnmnoijjlppogapmppladalm"
+    },
+    {
+      "file": "normalized/train_candidate/gsm8k_en_math.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hkhjipnnnokfhoofnbihegkpdpdobdfdigjgiblabnmgegeofibmjdjpoemfjnjc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kgochlhigploglhdbiomndoggmklgicelpamgmfglinecmbmcahbbifedjeegddl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cncpmdmahehhmlgipoilclapnfgaglchgmohfnnjkklgmkjpnldhlcdpibekldom"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mligekgidkpmeeannmdpnhhkiaakncnjlkinkgjmogpgaopeafoknefdmcacchdc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bkenfjkmmehhihlmnicgpkfmbnndgdjipckddchemgdhplmpkogkkhepapoemjbf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "baeecgbgkbgllopjjipmoiehjjljkijllieilfnjiadllfgnfggbgdnjaeondpbo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ennpohnaldjcpdccfajchckgijndphpgnfdicefkmnilgoggloimbalonjminjnp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "indaldngdnjmmoocchnjjigaioepeolfcefegipekoahpnjmnnjjmmaoihhkgmjj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hdpkekmcgkeaahojlgjpjgihbdfmgolekjffebceplknidolnflamakmoiepnpkf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dhcamfdokkgkkpedekflhnknhiopnmggaefojjoejeedjcfghfopnfhmagfifkli"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hmdepfdcpnmkmdnjcpdenlboghcmggfkgplmlmphijnhbgbapbicfkbfangdhbba"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ejhpplhnonnpohbgoklejhiinjgopcmbmmongfokegepoilnbmmjmpgmgjmljjeb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nnkhgaonlacabndhdnhpmnphinlhoibkidknagceomfeggmioamdhogjbjjhagop"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lkllkopnkamkcolljghmhjippkldbhgdagkpehmehmfepapjjbfhldmcapocfpei"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "epjcbpegkmimlhgbcjbahmcnnfofddmabkgfhjohjmhikgkfilfkoiojaoekjjgo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lbdimdflpdedjdhdhmnkccadmmnpofgpohjhllfgodaabdplonljbhopljmjjgjm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gbankljdjneimflefdjdidccdincchpgikghknhnflphdficnjgeicalihbhgdjm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ddnnbhbikilocffgphajnbldpiogiebiknidfkcmkppphpchmmjjljonknbggfhk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kbhilnkiajeeheneokhkogmoinknocbhdbahfnpedgigdihaldmpefnplahfhcjl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bfeokdnchmpemnncjhghlcbjoocmemfjmngjfhhmnnehjdhjkohimkjlgdogklmj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "alapapfjjncelobggejfiehpjbpeolhlnblklghinjolngngamkiahoedgeghgja"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "dbhkhihijibbgliemgpcfpphncnhfnfhpimkihphkkaclmfcjojnocmaejdlfklo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ellejnieaieemaibkfnjddnpileimnjgihghkhkpefjeojkbaimmbfccbpjmligc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hhdoaemkcjojeoiablholnploohjholialknjojkjlhacclgjcmhlnbbnlagclcm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pbidpeoogejjclimhbahlnmjjkjgkpfeknhnejllmlbjnjjpngcmcmmpjlclihgm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mpedfndoiblkhjoinjhkmhodpkhipigmebbjhjdggpkmjhphplokomgdpdceknok"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "fhbcjnmpgjnaimnihincflohmkafmnbcabiihfhkgogghhpgocmldlcdkpeelpni"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kdllbghnkicocedpnpmkccgcmikibpphplldncjjddooighikgpjipllidhdfekd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gjindjbddoackjmbediajfkkomkmdnoehhknhaeblmofcpebbhmopnihijmpbohf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kigognemmaonbffhojgghpklnhdjeahboonboebdhhpndlhoahokmchgkmjbjllh"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ejofddjmhendklhjdpjhlealjnamlhjicfnbgcjnlilhepoomjjmkogppgpebhok"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lhcoelgnbnnbcbphimpjiaenciilgompfbjfdhgpliimhinohoajahaledicopkh"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ghbdkolkmkkmjogefehlnhhdbcdfhbfmpgofbiocjinmgkohimnpjpidmcjhaehg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "boicegdiobjjnobeamfboibloklnfijenimjfcpdhpihhjfmhjgjmlnliolilibo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "chcolglmilopojmmdpigmlepjdfbepcffghangnnmepidieiigaebkkclnhoomia"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "nbogggcbicdlepcjlaklghogncoknbfabmimjmnlfbclkbdlbeifhlkinmlpoklf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hdjmeoamfdgmfcbihflhmepgljjfmlglnhgjpghjhdinpekpiopelkokolniaima"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gkafpllphpikhojlkaobodgleahefblnhholenbceegdgkceennbolngimcfmldd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ccldanaapnhjglnnnlphnekfpcndgndoobjflnkgbnbaelnkgnpofimmmacaanpk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "degpmhmcdmkmbkibcnkjgfkmbiimcbioiagkkkhnggminhhibjbfhekoknpphoml"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ghdocbmgngeinonmonnngjihdmidkllkeoildfbmolgdllkgonhckkldfhdkgjfo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "eligdnopnbnbjnpdlnnnddbllnnmkhhiikkjocgnnegkmidcjccfgpjeniinpanl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "eepdlfegjodjlcabgojlhjdhmihpiojglofpdpkojpillgeneeplfffmpfhalmoa"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pichogkoioohpkmeladpipipiigmmpkjflgghjojoefchkcbmboiehhaabaefagd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "icnamkehnoagjminlplhmnpmbcjfikdkiaonkjfinagbciilejimpolhdjbphane"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ijlfpbphcjicghleccmkcdjakambddebjdjicleddhlgolpimnkkbmfjkhjkmdgn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kmehknllhglhnolgcaepnpnimanlakncckegmiommilhhnnddpjgocnfmeppmcag"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ekhdnpebhimgcmfoecldkpmhjcgnfjdmjpbmgljnmoijnjngooepafedmaaidnib"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "klfemiogahoegmkcnibcdnhnfbbkijoepbogniijognpmomhofemoegondnjejcl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gekfhboegjmjhgdgdfchljknppflokmkkffcddhlmlknlhhnjdppjfdpdgkedieo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "imnidcndgocenghdodlfppinhdkcdniokpkkdahmlkpljokmhbjcmeldkkdheoin"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "eadagpdijcojdeemeajhambnbfhjlgpjhllogaalibaekojbgeffadcjhgidhnei"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "nhngfcffmpbfhplnpnghijjcpkpakkgfggfboldnjflhoapfniekcmlifgifnjoa"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "locomfabnmiddkkbngokjhklilljkjffgahginfeebanfcladcdncccfcnofbbhn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hpnmlilmphhbedaekbpbobkdnjdjadlnjcdmniccagakljcpadkdjmboopfaogbk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "fgalkggmgcilgbachligmknjgllinngnidmfbnlpboddkcmahobddbpikkbkfahf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "oflhnpfpiebjjhkkepemiliinocodncgjmebpondjphfkpkgjcdmikhijmlgjmlm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ckdajcocmabbnoagkbgfhlpnngihpojefagkheehhfciflcebfnebacecigbiddn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "fbipnmofdipjpafnbdkehjdimoeldfglegnlefabegihcbmkpjllpnmkjhlknhga"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "afakjpcedmfbhnmpmkpikpmbhmijhjchbmmmmbnfloofhkmnocllmkpmihganeof"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dncdegdkeoeboogbifajlnlbnbjghmhkfljoomlniikimohheeekibaiomaddhhn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hklnomlikjpchoiacbhmofdhnmamdbjncccnhhepkbccoffmibplngghagkogjjj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hngpjmpihhlecioiijdnofebfbgicnpolaiiohlgflbppejmkoegcbejfcdbdkdm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lenkobbfkphokgoobhpgojhgolllamjaccnbeakbjignpaggjconhldipaehlncb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "dbcdgbllehkaodbbbnpejgkapjggkebachnhiopgpgnnflhekkhabkcgngpcpeoo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mlajdnnamgjideolinfgjdifboopmaincojoelecmaclppkocndogkhimoonggpg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lmfcjfamkjchmhmfgmphkiihilmngfgfpdejegffkciklakeefidfnceopdljjgl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "obfdjpekoeelcfohlfiojcoibggobpkaigohlihlgppojlockaplnldadmlngdgc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "oldpgpgoeecgbkkmplgmmmpdebgbhojljoglkpoebdnkkpbbikobgpjeepgahhof"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cakcocmeejneeejkfndjnjnfmnblncmikcokfhlgfnnofgedpndjglkpgmllpjjl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hbcbceehoilfkafffpcgginmipnoojkjdnfhlfdpafhfaohnndlejpbmocpjhhao"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gennandbnbpedocfimgojhnlhoiglfndcbhcmdlkcedlhaggkofdadhhbhopdajn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mdmgmfnlhibcnpmkljmhhilmojanlnkffekapkobhmdkbjcdfpgnfchelnononip"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cdmchafcpjalipoegpblghehagkceidghgpploggggjlengoknbnhngliikodinl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mdhmggkpjimolffncflcehbbcippkomplebcghojkekelngpnbnlbcaofjcfjnhl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "edgkmpjfjbcpgkhdjaocnbhgpmgbhpdccmapdggjendnpkondjhlohphghhihpjg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hngbnjnkhhmgglomjhmcbmailealoeflfoknccnkiimadloldabhobfppijgdhpo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "bcmodlpchoghdnlhklkimooglpnldhmbgkfieobpgljemiekaegmkejenlkhdcgh"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ddngejehmpjkpgmmkkfbpppflaghfodidngeikemepfpoodnlchgjhomopnackme"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cggmglhikhpkopohhehaapabnpigolkofibhifkdbejgmfipogdnkkgmemekeegg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pcjdppcncagigajmhjlnhpjmiilcmkhgohbnhcfngjbnohdnhpnjjijkbnpkdaan"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kbhndjlbiimljfeegcfdhpkoeabkmoiljoijpnhpkdjhmgfpdmobjginekmghjfk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ibilfeblpgfohhbagcdjghgjknnjhpjhpdnlbpnapjoipfghbmicegpkacheaoge"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "jckjmdddahjmljohmognecopkolgabdmjceignacjnocikbeijkblebbhkakjmck"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lfhkhiolpnilnbinlpdbfpeikmifokjjoilenpjelilfebhagdcolpalhahcfami"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dpknoionfnapdmjodbldnclolmlhgaggoenkdpfgaahgelkkbpigmjmngookhhgc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pmleecjidmacjailmkheeenfkmjgigmonhhhmpnpekgbjhipmfgebfcodjibjkem"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "anfklhohiejhnfeamialnlgojflcieimoogjpkmpgolambgglaeoocbpdllhlckp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pinmfbnpmcahigjgkndodihmiooflkcenilfjpomamebbdaeolkhkhmnkpinolca"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pljcpndmpcddihgehfkoppjbhbpmbhkljlookkhlccobmlbcjccajhggfjpgbcnd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bnpfnnaahjcopkjibamjhbkndbeeflhbpgadkchpdglmdgengcjbchjkhmjjnhng"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "jahjmnnnmlgnhbonacbpdemfnijolllpaplhkjjpphljopfmgefjpaencjgiedpo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kmmaemimmlmhmhljilbmlicckkdlcljhmcfnmkfhdpnilhiignghppepmnkfkcnc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "efmflodlahdmhcmpookfknamgnlnjmkcmdjgnlafngcnellahppmjkkkggjchilj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hdlcdmblhfjeeldhiffclpopmgiklcjfffodppcakhjekgddpibpchpnlpghopok"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hiionjdehnlnhojmompaaooinlnfjagfpbgejhegknkfponplenoapahhpkkihko"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pnaapolipihkhgnimhecjapeglkbpmojhclfapgkjigjpajnmjdgkpnmggbjpjeb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "najcibpnjhhbjkifbgioebjpmkbnpmgogigoilmhkpcenjlnkjfebeeommplnplk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kfoaehkpnnpppphknjfpmgmiimmegkpfjjiojfeigfoicdjckeecmmhdjgifpdpd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "chlkphllgmjnbfpmknmlmlcdoinlgdnpllhepniklmkmnajokbkilajnadmjfgod"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "bmfdbfiplnemoifenfimmdaehibongnjgcpcmnhhnbkfcghnggkojgkomipfachk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "annfapegfijinobkfoegjbafahnipjlookogfgdjgkfkpnpioohbofnaepebmifn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "peljfkkbpghjhgnhingojjdgidopgndppmaejidjabjjhpmjkhedmhhelbonflba"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pklbeppmodfkaimeiclhahchogppijnmipfkpajieaaifnedknlifigmnolkndem"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "jjlbacadhlingppponicapnheloehgiacofagcchajdnimbbjecolfpknajnkodk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mphogcafgiphgpflkmgnfcefngamcmahklhmpjpkppafobjpmiihficfokoaopcl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "egknoncepdkaaojgmphkhlibjncnioleaoabbeomcefcffalhiilkjgnmhpgpcnl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "nlpjllbocmkjlhmcnjneacofkbhplpnoilkomafbhcfogmkbkmhjibjeimdddbno"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "baoinaggakkppgbiecdbjeggcjdabfpcpakkbchiipchgnopgjlpnkijnidfadma"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pofmbknifhnlpnmkknhkdfgoceeognnahaoapoglnfcjgjnjmdpijempbldjkiie"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jnkgbaeilgodkdnokffagpmiehfgejkppfdahkkcfkdmbnnjnplglnoognebjend"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "apbceokmclngpcbphomphhcapknmglfffokjnmoaipfiniehjjomhmlhikdmcfcb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mjfocnkihfbgmnoojjkhlkioeiiifpiecjkdbeibdlkhicgnogdhlegjdahgdinf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "oibhpjgaiakjebcoldkfeibeljkibleifoaakgnhlnogniijgciooemphknpeipj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "fiediaeaaicmkkcdkiibdmfmfchhefnebgmljlpmijlggojfgbcahmolkpijjkjc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mamihbgaamhnknlnabhjlmlohlmphamljegpmmnphecoogomlgagblmaoifbkgja"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "plnbpopkjnomjppgngpkjbgfacekncdbdanelaopaidegmdmckcdgdddccfdjfhd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kghhdmfnngjoifcfjffjbcdehomlogihjmniinaddcligoclacmigdiifgcimlgh"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jkeijdhjbdbhmknphmmcoolbkfhipmkinihmemgonfopnplhknghpghkheccjgop"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "apcbinlekhaablcggbpkmlncjjefikmllkidklehjnooikpghmdjicnmcdbpjfhk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ecilhjeplklkjodfhaaihpeajhbcdodljfponeichlhkmhjjojkeecgkmbhpdgec"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "djcnofnpjkcfkbcgcmoefhpmilkgblinppckinmmkghgpknplocdnmhgogooailj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ijaldhliglolhginejdoaokgcldegoemaanjgedjibehnkfpkgbfkbmbfggaocgm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ndblkccfnllhdoeecionafiacdackopflbinffhlljlpipmmlclcddppdaoegfbo"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bmlldalbloiddabbafjgfncdajglbdljjcalkmnhkmdliehjhnihompppbhdljoc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hdplihbfclnncgjaapmdbffmofkckhaafalglgfhlnjhollikglgfjkjenakceje"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gacnlbdnbkcgpdgbfhkokcakjepfdgdgflkflhhbmfpdmbinidibchmhhpnjjokm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "odpaefaijonfbgknhnmkljflfhmghghooogpaojanabmmagbkojkbdnddcaoiljc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gpjjnmlakbkkannabepdkjckbiklfmennnmglhdbffchehjmihlhhggjeidjfgef"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hnohilokiomfmfbehmnllcgeekanikenihaeaidilblknbagcjfbhhcenbbbnajk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dedelginpjjihnihnpbnghgonhooidinajhgmdmbkncpegccejeaagdfgenpiahb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mebomgkpjhepnpeocgeffiblaapafbhoipkpjhpokkldadalgkmhmpanabgnpdmp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ijkgpeedldbmeocnlmocgimlpadknchogipnoolnhdlpnkiknmkmdlpafmnloepb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "naabdldijfonhkfccdpchmllmminoppepbcmnnmjkmdogijihldabddlkcebjbgm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "eeibbehfklofnobnikfdfncnnpgblohjheomdojpdkhjfnfjbhmpgmnllnggepdl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "aabjonjlpjoonjjkmkahogdpbnhmihhjfohkbilcegcbkknoocbipkihgodgnchg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "efplhiidamdglphbjnnphhjmlhplgfaglaniemoohfcfmkiaenghnlmdjgjgckih"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jfbmigilomkhlonlfjblckapepelodljolcfcahpfedhaeefhedenehaoglaonaa"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mpkbbbgmklhhminkogklhaojoajagljbgdblodjecfbcnfecpchaloggmhefpnae"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dephdookglogcfeljmnomkhmhhnncjbeclddbeomagpmcflmhpdkkilcipfokkil"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pfjfdhoohommlnmibikpojcmpldbnapniohpjdeokipmdjalcdjkeldkfjbljokf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hnagcjndljciklbeiamnlbinjphngmgmoahnbofjgkmkilgihjojdecmipaiondn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hgjekfgeiaaaafnnhmlmigmknnodanejggojbdfoldgekoabgodclmbhpcfdcjbm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "haofapckidcochiklhlfbkojfbbgjclepjkmbacfemlabfnlaflgommllkhhiplm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ljiahhagooffchkiegoemhipahinfbganpbipjmmooiplppgnlfigapcmdigjhic"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "bfhfakfiginmpgfalpoaplfdkggfkdhkgnpimpgkjphjeoalfdjnejjhfkhpkeko"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "llmillklhlipgiigkfdknckeoncemhkcpjkbkhhkghfojjppenbfaphilhjjccjg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lepcblkijjicbbiafdhlkhomghoimcnikmbaomdbdekcdanbefppnmmpkjkpflib"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "cpgofdmdeafjpcehgfadmjmiokccpjahppionglihidjdbmdbodhlalefaamkpcp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "emdgkhnljcpjdmiceoonikkomhplomjnalajoiiigkpjaegpagoiijdfnnebkkng"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "holkiojghjibdmmnhlfpghngdacapdbnhljaojjpapcbegdmnalhkekgknepakbk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mafjkfhkiolhpniknojncchpclhfaconindilpmgkmcnihomidalbdoggbcajfjh"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "anbabcbkhggaimdkciembodembekkehjagckdokhhopolbhlmniiilhkifdbenhj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pdiccpdmkahppoiiogjhiejkecpbobdnnebekdlcmhafmofmnojbmlnbgciljkbf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jefbghijdmoaioanbjgindgijhnhjionikjloemooekimbehooaodpfddmpbiham"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lmpbbkhjdgnnmcladpeahlempiflmmhmdnjgapoigchpmkmhhlohoanhdmhaebdd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "flinokafhbfjfddkmandminpfgbhmkkpipnmnoikfpocmjodnkomioflodjopaap"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "agmlbalmkbjfnhpoinglllomjooheajibpeckaafkcogkpfpcfcadomidbhjpefd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jjkeeeananmegeokkkjfkijklcflkminjffbicedngaloojlhpggjonpbkkhmimp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "djfpndomfjmimcnkdfefbmkhknndmhdjoijmkgkpplkjmjddehppopnpicalablh"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pfhjmhngedbbehkklpkhnjlhahighkpadggnbmhmjmgmdoeejhdembfplajlglhl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cjcgkfieccobinpokhhknoppifepdgccmmmgppinokigieaonocljphgbhgegahg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "olacdfjnhjaknhehahmpbnafbhmojnpgjghiabldplpkogdghpmeagdbjdoiefji"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mifglnknjbkomeampnddhdholplenbhmpliippjnlaakoofefphoigapjdeoniao"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "nnbhhlgooifmbhogkpljmlhoagaafceaelbjohiichbbnkfkbilgnllccngfghgi"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pkdpmpknobpgggbkfhbkkleafejmaianddpklnnopnmmnpplgjfblelaeahbkaff"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "nalfbompliohfejgfjmclnckgcfpnpjjdfbocihiddnajfhomikjhhjngfnnoejf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kjkijmkcjncgbbahkognmpmhmhfejbkjjojlnlapdjhjilhhnnlgmcjmjipmndcm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ogeemkfahkpoinonknlbkgjllgipiomcegpdohciofpndpibdooonhagdminghdn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "bpbnoeegjhgpoggiklgidkapehjemofjjgjfclbokbccdclppnahbabhfnolcbjg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "kpgfdpjclbhmimnlpagpkmnjjamekcdllkkddhohiimnhhkkhmiafnfiapjjbdgk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jkiinmphkpiogdmbffmdelakignlolehfppjbijhmpfgifehepchdfkbiojoidmm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "oalcpiknnanfcooklaiioipbcnnhhlioommllkkdinkgmlpaobacncaaekaipelj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cghnkjkfkokplogponmghihfmencgjfmmpcgpdncbkhphdidoiloohlmlepkkigf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "fopabhmddomabhagilmoljmljmdhkoijnmmnllepofhcjahdfndhjllbnjpbnikn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "homkkhnkplgfbhbchbjngdhngboogjjcflolchbkbaceejdfimaddlilckhahoee"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kekdidkmomebkhfjchdfgmambjmepmdndhhlohdhpjghigghklbpglegliofppdf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lmcdnggdfpcnidfjdpeglfphdkmhmpieialpahpgdpggciojbhmmoliiphplbdeh"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hlcjbojlfielohinpnlkokmhfckpfojbhdknbnjleimghdfcollcgomjmpjhohho"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ohhaebihafbibchjiinoilojiekpgjlpapfmciiiifghaaeddgjfkkcnemljinhp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pehldmhkjipgglihnggbpgnfdjoijfclmlidpkcaonbnabmhbbcldbnbhbehkffm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "khdpjmkgnpodcacgggeodenjablhahpkigkjklphdmhpnadfflgompkkofoppjfe"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ifpehiaaeggjhcdpnmmjohhlepnlmlnimnplpjfnkfibeamnjjebfhndeffehhgk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lohbmpenfphbaneimlcbgfmcccjlahmnnlhmlnllcpfoibnhphndikjpokjfndic"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "fhadfifdflhaehpnppknbnanpphjdbgchnonghjpgjnhnhjcijiglnpocipfkfjj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "llfffphmihggpfjepfnbmkibhclnaijmaolanlohacioaoeebmigpimpmhiinpnb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ikacpkcbimjdnfgggdhiiihnognonnpfcagenaffdkmccjgkdpnfejoennfbmndc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hmmhmjlmiiicpfjgclflleffohcnacbgmkcfioboocflakgamahhggnmegkgbcaj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gbghhipknpokhlihhjamanombbclcckmmhgcoffedckelebhgafpchfendmeddpf"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lbdnkcnkdjaoonpoadlbaogciadjkfaalpkhjnlekhehlojojgkllhdmiellchcc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nojmhjihidbcgjbjeobdelnldhadgmmollllippolakahepchgampldcdgfojlik"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gcaecfogihioamakphhmhhcnmgndiplehimfnboojllnpnjgmkgchohdffppbhhl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mhonfbmaoahlpbmkfhkgolnimijocpkjcmbkdkgaffgcicecojhcoemnnamleipj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "chpfkmbfbeliakmdgpolponnjmninmafpoailemhkpohfadakdldkcncinppgpem"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "dbjdanofbcciabcedphdiddidchmmjmmgmnlpelbfajiflkcjgcjkiapjbhfiapk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "eenbhhnjhhegjkipikjhkjinbakebefbdokghjifedkmodkbiijhjlophhhjnkoj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pbokkopfpegahpmaodlkoikpinminnjjkffmaodahpphdeclodkgmobpfdnbmpfk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "elganckgokdhkgjhminijhbabjkgckfmnffkjfiahmpodnebaleiofeekfbobhnp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "jhfbhkbfpngolkcghnajkmflljcbkoipmjcncnbdhkhjkgknhnnehmeclafgfnej"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "odhniohihpimidojidamhaoaaahdpfgnemnopfkpfehkiinmfnkelfpakhbhnigi"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hcjgfmbgpmcdohkfmmpadicljmhcjgpjkppgnomhjlmlabkeigkddcpaidkkflhh"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "eminnepdpjphnojojpjhlgoddmfnbkkbgobpoibccdhijolpnbcegadglgpijgnn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "njadphemdidegbocookhaiiegadnbeehhdcclidiiecohkmkppnlnhnoinnmalog"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pkhkomiehllomgoilmidbgncekncpbemcmfjcoinocjgjjnajgdlpkmabankjcmk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "obkbecmgdedccfaglmgfikklbglnjaiiabglnjemneedfhojknkojoigcokheafj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nabhebffdgcbgdfjmbglbnjlkoabnekgohhllgllgknlnaikgkkpjkfpdanijlec"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "imielpheknebedijlncbhkbbbkenhnkmhbhhopbfbjhoimkjppkkiidekaadglhb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ofkldcbabdefejnipddpgogiminlhgjobcmgpcomgnmjkadomombcaphmienkbga"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "popkaifdpalfagnkcomhigillcehkplkjokikpfdchpbjhdblamfknlcgblgifcg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mddoohibchbbnbfbhienmpnhhaaklcolmplklkgholjhmhcfojfofhnpjkgjmhnp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ilpindnkimfoppbkmpejfcdkmkkphpcdkoekhpimgpnmgkokefklehnejlikbfna"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "igljmfgcamopngloegolncdgenafoiageapgpgopdhdhnnjhpkhomgojkjipbmeb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "fmldiecjhgomhehoomijmkhpmekelkfdldikniehjlkldkckgbbngpemdocjcllg"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "dfmghihcpecpiblelnibjkfichlllehpfbebhjomnghlmoibibdicohjhggepiib"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dlnniikdhjmilnkojknhmneldoacfdcchfldakjppfnlflglpickmmmgplflkmkj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ijkkfkgocgnmbanclpchnieiodecoonchkpllhonokllpoccibmbfdljgbnhdgbe"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "phmndfinfoldmhhghhmboipccdgnogeofjheeemfmfndjkghhagkbhkgoppjpjpn"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mfkpfnmpkkijlonjolhhchlnanipofaodboikgdkpofokjcmkieckilfcffibpic"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bpbnkogfpghfpnmipeiinmgchkachoobbjokfehpkkggkgholbpbfiahijldlamd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "onlappnpfbjnkmijinapjojdcbblefcmgalehpjhfoppgidmcdahlihpmmhmlheb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "njjgghjjjjjmcglfldhkpiiolkpphfcopfacofopjcjodmdcmdpgpedkkhjdjkdl"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ggcglaolpaheipoaimeeeahnklmlgnnjpcmigngdknphidpdfabkmkhahdefgcea"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hcdeodciiemnhiegjihmokoiiknhfkbbokdbjifjnpjmjmefjjejfjfeifpoidpk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lbnmhohdkamkleinanbgdmdgdciplgophogjonjmkfohigomdgieabghfojbopbi"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lphgbpemlkocghijcfdafmdimnolnimghkhockkjieijlfnlphihgohmfgpefhod"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kdmmpkjheakpgjepploanebkchoilmphkkokdiokiohdmloonhclenaoaiodokec"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "fbfdidpdhnlojkknoiocdmmpmkoajhcpgnholnakdgcejplfkkhmhoggmojpbdbi"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lifokiechckenmlchhombjjhdpnmbdkfekgciniilhkjbcbnjlinghjhojmknjme"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ikliehmnnpgihkgjklnckghmmlojhmdafkcpbflfnjplamngdoedgfhhbefbgngm"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gfjmdcpboijleajeneemebhpkfedpbnfhppkafgcnloddbhijpjmhhgjknhppffk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ilmpnehgpoopmoinoppbgchgejlmnjnbblphbnheamjlmjdgpbefieldplakmchc"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "eflmgfmekaemaehdfpdahnolcklgimjhjaohonjjjmlonpkbnimmlabmkfdmfmim"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mjdghjpjdgiidclllalkcdbcbpehklgiphlnhgafihhjdeaelbakedjafnkghpko"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kbcjkhhpcajejejibnflfpchojlomjinogfmicoicjhjokenicopeffmfkkoaifd"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ohgbdlkpknbhmokogpahablekbecedmpakkeiimbpnafhpnhlokkpngmojmbfkab"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pcdciafjpmaoodopeeflepjolealjgooiggbakjenippjnjpjkjkjhfmdeajkpmj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jcbdddboacgpogbkpkhogddiblaffboffpiaekhkbemmebojophjihnnihicpojh"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "nmgdejdkclkkmkljlgopmnknfjamikjejelcgipghcdkjjhbijehkchhchbckhjp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lkonhcceeoeofnlklehgeejiefdiommkjpieiolkhpmjjnmlhcbaeibjlmamjgpb"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "pkbbdhbbdjcmnngcnjdjodbjbchgfoeaacgadkgpimbpihhlahonpjkholoiciei"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "oiiiogemekhiccabjnpgmjkileijimgjiimhnmneoofejpjihhnhoomnklodeflj"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "dcdigjgoljaoioaagooilcebglgnndjfocgjoclbcndoompimkojjoikhbijkpng"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "cafgomjbanemcdhjinhggoigjempngmfdimmnoomdcbhillhekhaniacenmmepen"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jpbhkgpgihcpefpoojkfiaemhjgdplcpidjkkooopjnnonoomjfpbkbimcigmjbp"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ahhcoolopbnfigbgllfnpfldjcgkbagpecpcehidgaljljmadahlnoiigljigeek"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "omfooangfmfkejcingpjjpkmchnjaddbhcjmbpaaeochokminggjgpaegkkidigk"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hmhpajmphbdpogbpbeoioebkmolnjkmomjimdjhappncoleijkhocipcebeajdbe"
+    },
+    {
+      "file": "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "glfedbmemkomjnilndoffbnkloapkinplokkkmpkhpkgffgdfkhaopbkobdkbidp"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/ai2_arc_en_science.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jcggpanohhkooigmioghfhkpbbkflfallabgpfjegiggloefeomiibpefihdoidl"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/ai2_arc_en_science.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "eedbfdbikmefjchpmdaoginbhnpjgngiglhdppkeicppdkpgedpfpdpfoilicdfd"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/ai2_arc_en_science.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "gjodpbafiegffhailakhpcdhlkkhlhogphdchjnoolallnfblneekpfadifillmb"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/ai2_arc_en_science.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "lbllifebalejmjkjmhkhajondohonaooebocoikpfbcbchoipholhploaegalfda"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/ai2_arc_en_science.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "akebjjiigblmofbnihkpmhjpnamgnpdjgnclmmfihncfagjjjjogmgkinnfcnkgf"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/ai2_arc_en_science.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pbadhfababfbcnhomlinceghjhamcmijpijonkapokcemdljkpjmnlolkimoigfn"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hmgmmnkgoppkcfncekgbmknhekpiddhipjkmjlphonlkendcknclffkmbkmlfpdl"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lbpohjjdkbmpnkknbdmnjfedfoplniobdhkpgomkoggonpkgfcngajhnhkgklamo"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jpbfjdbjbkmccbaadapgfgadmeidfhcddifmobdkkknipnnooolokfdmgeakdhmd"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gahinhphenoimgmnldnnljlakphcgaeoaaicakecffbklnignophioilckjpoaee"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kkmigjgffhaejjejpdalcdhoonppmnillacjnobjjbpmlilfbmoofnnhbblmkcci"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hgeddiapineachmkecihoadeeidjdaodhdmjkjjemdbbjomnngplompjmdldobgd"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pkbcellbpepjamlodifennfgfmjahabgonplgkgpnllogeghdofhcnfmiodaelob"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ahpnhnpkogdnafpdmnbmgkkcmmndlklgadhbnklaehpojmognjhgabjlbmjjcimc"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "danimbmllebhnjkopjhognfmcgaeggjielcpjaifoadaiipcojihapoenopepcia"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ckifijfgljcilldjbcgojdhlnhmgpjnhpflnnlgocmdlingeligncilmcijjojlf"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pbbmpkljlokgmcncbohcjnjijeiolgohjlgiglnbkkbogneabekccjmpoogpnooc"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "cjkbaoggjchlgpcimiodjagoadpgnmomlpgmjknmabemiljjpbklfaibblfjfheh"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hnphniklipjamnklcmpcnhekknnmgdbngooknpoemjbcinbelmdcgpndgddjlbcl"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "popjcledgdldiificanhhejjkdhokpheimdmlclphnppjbpnehonjgghgjghaofl"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bmhlejahndcpldkhkbcabjgdhplhblpkaalaimaggkehnmjhjiokkleaegaimnee"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pcegkidkphdmfdoolhggfpaakpnplpplnmohklifcbdbifnegkmhphkoidihkabi"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bllpppjaeecjhfdaeiojnpokhnocbihjdeipelimjkadhkgijminjipcgkaifcfa"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pfpphoonfihhnpmnljlipmikkfekbkhhiblbdnlomicdnmgbpdjjbampcplfongc"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gbmieljddojncndeljcildolmillliegddcojoohpoembklhmhnjooiikileeihp"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "jhdaanajojipohhbncfencaadapikkcolcifohffbppkmghonpoopmnmaghmijje"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ighdpkkpainmadenbblkmnfchkipjknmjjhaobodmbgbpamenfkpnhgocbnapnpd"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "kamdmlckiaemahfehmpgkpihknmdemhdgnbhilahbpheicppnlghfdoomaheeabg"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "eaklfiggoeedmhhfdpncppjhpgfhpgimlojpnieokolmebbblcobnldkhiploagg"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "gebicgmlbcjiafibbpphdlfkflmjjmknokkijooelhodhjbdabgbbccpbaakblem"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hjpggogihikdaemkimeadjgpkmoheognalfgncihaiobomgkejdccfeebecfacib"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "ibhgdhpnlmnhinohengmijodopnmfnhaefhgfdlllphgnihohddkkcjefneeejna"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pmdlfglfphgbejolkaogemfhdoloinpnpmgomgemecjhpgggpjdiobenlnfgnkjd"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hbjfpphcfagepbcelkgihakmhoahoonnmhijopfiidklcocpkbaodkfojjfepkel"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "lajmggnohmlnpkpflbnnpapjamhmpmnpabnajccopkgapnhibofcgecacongongo"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "ijbpcoknpedgjmbjnoajkbgpoihdgelpjcdgbieppnipbanddpmmmhikggkjigib"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "mldbgehdlmnjnhpingolgopkdhdicpbbpljfmcagaahpnpnfpmajajehdgikjikf"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "mjpibhngiknlkpjkbnabimobhjknpomdfmjmbjgmhcleocdeonamppacgkpgimnh"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "caklnncpcckddcnnpccbcjdddfodlmnlkijhgbmkpaghgmkjnoohijljmnbgpblp"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "bfhjfcjcifpclgcabhpgmjmhpkkmanjlpcljmemaflngfbldjhkollmnbhignloe"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "hoabfbkikmliloopkomdpgmgiicadphmbimcobhclkeboadhecnplpekmdhlfigl"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pjpaonmiabehpmgmmfeklbhlklakdmpodfhdfkpmpkhkhiipglfbkicliebkckpn"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pikcmmgmdeenllennmlmaialjcfgpheneiffnlpjdiknfmlomigjogpoomcbmaha"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": "pdgipajdnknpkklmkmilpmdnfdlmpepcefbdoajhgmcejeeigifpammpdhjhjhkn"
+    },
+    {
+      "file": "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": "hppompmnmllfdkfmdnhnfaiipfpciaadgdfgeejghimkijmgpddnfibfnkcgcigi"
+    },
+    {
+      "file": "user_original_corpus_v1.4_revised150.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": ""
+    },
+    {
+      "file": "user_original_corpus_v1.4_revised150.jsonl",
+      "types": [
+        "luhn_card_number"
+      ],
+      "record_sha256_letter_encoded": ""
+    },
+    {
+      "file": "user_original_corpus_v1.4_revised150.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": ""
+    },
+    {
+      "file": "user_original_corpus_v1.4_revised150.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": ""
+    },
+    {
+      "file": "user_original_corpus_v1.4_revised150.jsonl",
+      "types": [
+        "mobile_phone"
+      ],
+      "record_sha256_letter_encoded": ""
+    }
+  ],
+  "fingerprint_encoding": "hex digits 0-9a-f mapped to g-p/a-f (0->g,1->h,2->i,3->j,4->k,5->l,6->m,7->n,8->o,9->p) so no digit runs trip phone/Luhn heuristics; reversible with the documented table"
+}

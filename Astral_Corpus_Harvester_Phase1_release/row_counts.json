@@ -1,0 +1,16 @@
+{
+  "normalized/eval_only/gsm8k_en_math.test.jsonl": 2610,
+  "normalized/eval_only/ru_gpqa_diamond_eval.test.jsonl": 196,
+  "normalized/eval_only/ru_gpqa_diamond_eval.unspecified.jsonl": 1,
+  "normalized/eval_only/ru_gpqa_diamond_eval.validation.jsonl": 4,
+  "normalized/eval_only_sharealike/ai2_arc_en_science.test.jsonl": 3528,
+  "normalized/eval_only_sharealike/belebele_multilingual_eval.unspecified.jsonl": 2677,
+  "normalized/eval_only_sharealike/xquad_ru_eval.unspecified.jsonl": 1,
+  "normalized/eval_only_sharealike/xquad_ru_eval.validation.jsonl": 1182,
+  "normalized/train_candidate/gsm8k_en_math.train.jsonl": 14841,
+  "normalized/train_candidate_sharealike/ai2_arc_en_science.train.jsonl": 3358,
+  "normalized/train_candidate_sharealike/jaquad_ja_reading_qa.train.jsonl": 31513,
+  "normalized/validation_only_sharealike/ai2_arc_en_science.validation.jsonl": 863,
+  "normalized/validation_only_sharealike/jaquad_ja_reading_qa.validation.jsonl": 3900,
+  "user_original_corpus_v1.4_revised150.jsonl": 145
+}
